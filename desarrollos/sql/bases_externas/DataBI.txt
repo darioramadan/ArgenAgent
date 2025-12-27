@@ -1,0 +1,2079 @@
+-- DROP SCHEMA DataBi;
+
+CREATE SCHEMA DataBi;
+-- BasesExternas.DataBi.Activa_Pago_Pendiente definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Activa_Pago_Pendiente;
+
+CREATE TABLE BasesExternas.DataBi.Activa_Pago_Pendiente (
+	CreditoId varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Act Pago Pendiente] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Act Pago Pendiente OP] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.BKPNoviembre_2Asignacion definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.BKPNoviembre_2Asignacion;
+
+CREATE TABLE BasesExternas.DataBi.BKPNoviembre_2Asignacion (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.BaseTotal definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.BaseTotal;
+
+CREATE TABLE BasesExternas.DataBi.BaseTotal (
+	CreditoId uniqueidentifier NOT NULL,
+	PersonaId uniqueidentifier NOT NULL,
+	Fecha datetime NULL,
+	Empresa varchar(13) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Nombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Documento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Producto generico] nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Plan] varchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NOT NULL,
+	Legajo int NOT NULL,
+	ID nvarchar(36) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Clave Unica] nvarchar(60) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Fecha Previsionado] varchar(30) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Año mes prevision] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Vector Mora] int NULL,
+	[Vector Mora Reducido] int NULL,
+	DPD int NULL,
+	[Vector Pago] int NULL,
+	[Vector Pago Maxi] int NULL,
+	[Vector Pago OK] int NULL,
+	[F.Ult.Pago] smalldatetime NULL,
+	[Importe Ult.Pago] decimal(18,2) NULL,
+	[Cuotas Pagas Devengadas] int NULL,
+	[Cuotas Impagas Devengadas] int NULL,
+	[Cuotas Impagas A Devengar] int NULL,
+	[Cuotas Impagas] int NULL,
+	[Saldo Vencido] decimal(38,2) NULL,
+	[Saldo Total] decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	Interes decimal(38,2) NULL,
+	Cargos decimal(38,2) NULL,
+	[Monto total] decimal(38,2) NULL,
+	Cobranza decimal(38,2) NULL,
+	[% Cobranzas] numeric(36,2) NULL,
+	[Cobranza Capital] decimal(38,2) NULL,
+	[Saldo Capital] decimal(38,2) NULL,
+	[Cobranza Interes] decimal(38,2) NULL,
+	[Saldo Interes] decimal(38,2) NULL,
+	[Cobranza Cargos] decimal(38,2) NULL,
+	[Saldo Cargos] decimal(38,2) NULL,
+	Punitorios decimal(38,2) NULL,
+	[Punitorios Cobrados] decimal(38,2) NOT NULL,
+	[Punitorios Generados] decimal(38,2) NULL,
+	[1er Vto. Imp.] smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	[1er Cta. Imp.] int NULL,
+	Caida varchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Imp. Cuota] decimal(18,2) NOT NULL,
+	[Total Ctas.] int NOT NULL,
+	[Cuotas Pagas] int NULL,
+	Estado nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Origen Credito] varchar(16) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Canal Venta] nvarchar(4000) COLLATE Modern_Spanish_CI_AS NULL,
+	[Canal Sin Finadi] nvarchar(4000) COLLATE Modern_Spanish_CI_AS NULL,
+	[Fecha Alta] smalldatetime NOT NULL,
+	[Fecha Estudio] smalldatetime NULL,
+	Tercerizado nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Telefono nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Domicilio nvarchar(408) COLLATE Modern_Spanish_CI_AS NULL,
+	Localidad nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Codigo Postal] nvarchar(10) COLLATE Modern_Spanish_CI_AS NULL,
+	Provincia nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Ult. Analista] nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	[Origen Operacion] varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Fecha Liquidacion] date NULL,
+	[Año mes calendario] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Año mes operativo] varchar(25) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Fecha Liquidacion V.Consumo] date NULL,
+	[Medio de pago] nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Motivo Solicitud] nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Responsable nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	VentaCartera nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Ult. Vencimiento] smalldatetime NULL,
+	[Actividad Laboral] nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Situacion Laboral] nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Empleador nvarchar(200) COLLATE Modern_Spanish_CI_AS NULL,
+	EmpleadorCuit decimal(11,0) NULL,
+	EMail nvarchar(255) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Fecha Nacimiento] smalldatetime NOT NULL,
+	Edad int NULL,
+	[Tipo Cliente] varchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Tipo Cliente Foto] varchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	Categoria nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Categoria Foto] nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Dia Cobro] int NULL,
+	CBU nchar(22) COLLATE Modern_Spanish_CI_AS NULL,
+	[Lista Negra Macro] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[CBU Original] nchar(22) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Banco Original] nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Informado BNA] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Ingresos decimal(18,2) NULL,
+	IngresoBase decimal(18,2) NULL,
+	[Id Motor] int NULL,
+	[Numero Benef. ANSES] varchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	Acuerdo int NOT NULL,
+	[Numero Acuerdo] int NOT NULL,
+	[Primer Vto. Acuerdo] smalldatetime NULL,
+	[Importe Cta. Acuerdo] decimal(21,2) NULL,
+	[Debito en cuenta] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Fecha Ultima Gestion] smalldatetime NULL,
+	[Tarea Ultima Gestion] nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	[Descripcion Ultima Gestion] nvarchar(1024) COLLATE Modern_Spanish_CI_AS NULL,
+	[Responsable Ultima Gestion] nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	[Fecha Ultimo Envio] smalldatetime NULL,
+	[Resultado Ultimo Envio] nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	[Ultimo Envio Sin Resultado] smalldatetime NULL,
+	[Detalle Ultimo Envio Sin Resultado] nvarchar(328) COLLATE Modern_Spanish_CI_AS NULL,
+	[Caja Ultimo Pago] nvarchar(201) COLLATE Modern_Spanish_CI_AS NULL,
+	[Denuncia Activa] varchar(2) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Paso por Gueno] varchar(2) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Motivo Asignacion] varchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Fecha Asignacion] smalldatetime NULL,
+	[Desgravacion Impositiva] varchar(250) COLLATE Modern_Spanish_CI_AS NULL,
+	[Posee Tarjeta Cargada] varchar(2) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Debito En Tarjeta] varchar(2) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Tokenizada Por Coin] varchar(2) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Tokenizada Por CardCred] varchar(2) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Tarjeta Activa En] varchar(8) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Medio de cobro] varchar(10) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	[Tipo Legajo] varchar(12) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	[Es Paralelo] bit NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Tasa decimal(38,9) NULL,
+	[Creditos totales (cliente)] int NULL,
+	[Creditos activos (cliente)] int NULL,
+	[Creditos cancelados (cliente)] int NULL,
+	[Tipo Cliente Proyectado (cliente)] varchar(9) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Activo Pago Pendiente] date NULL,
+	FechaCancelacion smalldatetime NULL,
+	pol_cliente nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA12m nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant1s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant2s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant3s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant4s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant5s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant6s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_scorePoblacion nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_scorePoblacion nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.BaseTotal_ciclos definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.BaseTotal_ciclos;
+
+CREATE TABLE BasesExternas.DataBi.BaseTotal_ciclos (
+	CreditoId varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaId varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Fecha varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Empresa varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Nombre varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Documento varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Producto generico] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Producto varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Plan] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Credito varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Legajo varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	ID varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Clave Unica] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Previsionado] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Año mes prevision] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Vector Mora] int NULL,
+	[Vector Mora Reducido] int NULL,
+	[Vector Pago] int NULL,
+	[Vector Pago OK] int NULL,
+	[F.Ult.Pago] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Importe Ult.Pago] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Cuotas Pagas Devengadas] int NULL,
+	[Cuotas Impagas Devengadas] int NULL,
+	[Cuotas Impagas A Devengar] int NULL,
+	[Cuotas Impagas] int NULL,
+	[Saldo Vencido] float NULL,
+	[Saldo Total] float NULL,
+	Capital float NULL,
+	Interes float NULL,
+	Cargos float NULL,
+	[Monto total] float NULL,
+	Cobranza float NULL,
+	[% Cobranzas] float NULL,
+	[Cobranza Capital] float NULL,
+	[Saldo Capital] float NULL,
+	[Cobranza Interes] float NULL,
+	[Saldo Interes] float NULL,
+	[Cobranza Cargos] float NULL,
+	[Saldo Cargos] float NULL,
+	Punitorios float NULL,
+	[Punitorios Cobrados] float NULL,
+	[Punitorios Generados] float NULL,
+	[1er Vto. Imp.] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Primer Vencimiento] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[1er Cta. Imp.] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Caida varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Imp. Cuota] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Total Ctas.] int NULL,
+	[Cuotas Pagas] int NULL,
+	Estado varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Origen Credito] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Canal Venta] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Canal Sin Finadi] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Alta] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Estudio] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Tercerizado varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Telefono varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Domicilio varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Localidad varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Codigo Postal] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Provincia varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Ult. Analista] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Origen Operacion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Liquidacion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Año mes calendario] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Año mes operativo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Liquidacion V.Consumo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Medio de pago] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Motivo Solicitud] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Responsable varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	VentaCartera varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Ult. Vencimiento] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Actividad Laboral] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Situacion Laboral] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Empleador varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	EmpleadorCuit varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	EMail varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Nacimiento] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Edad varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tipo Cliente] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tipo Cliente Foto] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Categoria varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Categoria Foto] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Dia Cobro] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CBU varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Lista Negra Macro] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Banco varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[CBU Original] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Banco Original] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Informado BNA] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Ingresos varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	IngresoBase varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Id Motor] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Numero Benef. ANSES] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Acuerdo varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Numero Acuerdo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Primer Vto. Acuerdo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Importe Cta. Acuerdo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Debito en cuenta] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Ultima Gestion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tarea Ultima Gestion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Descripcion Ultima Gestion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Responsable Ultima Gestion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Ultimo Envio] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Resultado Ultimo Envio] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Ultimo Envio Sin Resultado] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Detalle Ultimo Envio Sin Resultado] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Caja Ultimo Pago] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Denuncia Activa] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Paso por Gueno] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Motivo Asignacion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Asignacion] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Desgravacion Impositiva] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Posee Tarjeta Cargada] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Debito En Tarjeta] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tokenizada Por Coin] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tokenizada Por CardCred] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tarjeta Activa En] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Medio de cobro] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tipo Legajo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Es Paralelo] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cuil varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Creditos totales (cliente)] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Creditos activos (cliente)] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Creditos cancelados (cliente)] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tipo Cliente Proyectado (cliente)] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Activo Pago Pendiente] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FechaCancelacion varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_cliente varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA12m varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant1s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant2s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant3s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant4s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant5s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant6s varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.BotonesArrepentimiento definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.BotonesArrepentimiento;
+
+CREATE TABLE BasesExternas.DataBi.BotonesArrepentimiento (
+	Id uniqueidentifier NOT NULL,
+	TransaccionId uniqueidentifier NOT NULL,
+	Fecha smalldatetime NOT NULL,
+	FechaAlta smalldatetime NOT NULL,
+	Importe decimal(18,2) NOT NULL,
+	PersonaId uniqueidentifier NOT NULL,
+	EsFiscal bit NOT NULL,
+	Letra char(1) COLLATE Modern_Spanish_CI_AS NULL,
+	PuntoVenta int NULL,
+	Numero int NULL,
+	AfipCae nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	AfipCaeVencimiento smalldatetime NULL,
+	Comentarios nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	EsBotonDeArrepentimiento bit NOT NULL,
+	credito int NOT NULL
+);
+
+
+-- BasesExternas.DataBi.ConsultasSIISA definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.ConsultasSIISA;
+
+CREATE TABLE BasesExternas.DataBi.ConsultasSIISA (
+	ID nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Fecha datetime NULL,
+	RespuestaMotorId nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	adelantosSueldo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	antiguedadLaboral nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	apellidoNombre nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	asunto nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	bancoHaberes nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	bancoVigente1 nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	bancoVigente2 nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	bancoVigente3 nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	callErrorMessage nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	callOK nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	canal nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cantCuotasMora nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cantCuotasRestantes nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cantidadCredCancelados nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cantidadCredVigentes nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cbu nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cliente nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	consultaAprobadaVigente nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	consultaCargadaPendiente nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cuil nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cuitEmpleador nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cuota_VigenteMonto nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cuotasPagasCredVigente1 nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	cuotasTotalesCredVigente1 nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	currentExecId nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	debitosPorDescubierto nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	decisionResult nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	edad nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	embargos nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	enEstudio nvarchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	executedPath nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	executedPolicy nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	executedVersion nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	executionDate datetime NULL,
+	executionTime decimal(18,7) NULL,
+	fuenteIngresos nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	importeSolicitado decimal(18,2) NULL,
+	ingresoLiquido decimal(18,2) NULL,
+	ingresoNeto decimal(18,2) NULL,
+	ingresoSmarter decimal(18,2) NULL,
+	mayorPorcentajeCuotasPagas int NULL,
+	montoCuotaUltimaCancelacion decimal(18,2) NULL,
+	montoPrestamoVigente1 decimal(18,2) NULL,
+	movimientos nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	nroBanc nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	nroDoc nvarchar(15) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.ConsultasSIISA3m definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.ConsultasSIISA3m;
+
+CREATE TABLE BasesExternas.DataBi.ConsultasSIISA3m (
+	Id uniqueidentifier NOT NULL,
+	Fecha smalldatetime NOT NULL,
+	RespuestaMotorId int NOT NULL,
+	RespuestaMotor xml NOT NULL,
+	Resultado nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	Estado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	NosisScore nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	NosisSituacionBCRA nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	NosisReferenciasComerciales nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	NosisCuitEmpleador nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	CuotaMaxima decimal(18,2) NULL,
+	Oferta nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	TopeProducto decimal(18,2) NULL,
+	GrupoBanco nvarchar(10) COLLATE Modern_Spanish_CI_AS NULL,
+	Canal nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	PlanAsignado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	NumeroPolitica int NULL,
+	MedioCobro varchar(50) COLLATE Modern_Spanish_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.Consultas_motor_siisa_daily definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Consultas_motor_siisa_daily;
+
+CREATE TABLE BasesExternas.DataBi.Consultas_motor_siisa_daily (
+	ID uniqueidentifier NOT NULL,
+	Fecha smalldatetime NOT NULL,
+	RespuestaMotorId int NOT NULL,
+	pol_cliente nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_maxBCRA12m nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant1s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant2s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant3s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant4s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant5s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_cant6s nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_scorePoblacion nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	pol_siisa_scorePoblacion nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Asignaciones definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Asignaciones;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Asignaciones (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_AsignacionesBackUp definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_AsignacionesBackUp;
+
+CREATE TABLE BasesExternas.DataBi.Foto_AsignacionesBackUp (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Asignaciones_MesPasado definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Asignaciones_MesPasado_bkp definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado_bkp;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado_bkp (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Asignaciones_MesPasado_ok definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado_ok;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Asignaciones_MesPasado_ok (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Asignaciones_bkp definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Asignaciones_bkp;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Asignaciones_bkp (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_Reasignada definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_Reasignada;
+
+CREATE TABLE BasesExternas.DataBi.Foto_Reasignada (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NULL,
+	CreditoNumero int NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	ImporteCuota decimal(18,2) NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Foto_SegundaAsignacionMensual definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Foto_SegundaAsignacionMensual;
+
+CREATE TABLE BasesExternas.DataBi.Foto_SegundaAsignacionMensual (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.Gestiones_Smarter definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Gestiones_Smarter;
+
+CREATE TABLE BasesExternas.DataBi.Gestiones_Smarter (
+	IdGestion varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaId varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FechaGestion datetime NULL,
+	Responsable varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Tarea varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Respuesta varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Sector varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Login] varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	TipoGestion varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Categoria varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Documento varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.Para_Liquidar definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Para_Liquidar;
+
+CREATE TABLE BasesExternas.DataBi.Para_Liquidar (
+	CreditoId varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Fecha Para Liquidar] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202501 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202501;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202501 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202502 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202502;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202502 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202503 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202503;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202503 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202504 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202504;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202504 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202505 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202505;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202505 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202507 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202507;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202507 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202508 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202508;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202508 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202509 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202509;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202509 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202510 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202510;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202510 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202511 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202511;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202511 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.SituacionesInicioMes202512 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.SituacionesInicioMes202512;
+
+CREATE TABLE BasesExternas.DataBi.SituacionesInicioMes202512 (
+	PersonaId uniqueidentifier NOT NULL,
+	PersonaNombre nvarchar(202) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaDocumento nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	PersonaCui decimal(11,0) NOT NULL,
+	CreditoId uniqueidentifier NOT NULL,
+	CreditoNumero int NOT NULL,
+	Situacion varchar(7) COLLATE Modern_Spanish_CI_AS NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	SaldoTotal decimal(38,2) NULL,
+	SaldoVencido decimal(38,2) NULL,
+	SubDiarioCobros decimal(10,2) NULL,
+	SubDiarioCobrosPunitorios decimal(10,2) NULL,
+	SaldoVencidoAjustado decimal(38,2) NULL,
+	FechaFoto smalldatetime NULL,
+	ImporteAplicadoMes decimal(10,2) NULL,
+	ImporteAplicadoMesPunitorios decimal(10,2) NULL,
+	ImportePagoAnticipado decimal(10,2) NULL,
+	ImportePagoAnticipadoPunitorios decimal(10,2) NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	PrimerVencimientoImpago smalldatetime NULL,
+	PrimerCuotaImpaga int NULL,
+	UltimoPago datetime NULL,
+	Gestor nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CuotasImpagas int NULL,
+	CreditoCuotas int NOT NULL,
+	CategoriaClienteId int NULL,
+	processdate date NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202501 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202501;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202501 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	CreditoId uniqueidentifier NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202502 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202502;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202502 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	CreditoId uniqueidentifier NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202503 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202503;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202503 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	CreditoId uniqueidentifier NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202505 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202505;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202505 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202506 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202506;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202506 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202507 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202507;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202507 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202508 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202508;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202508 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202509 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202509;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202509 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Subdiario202510 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Subdiario202510;
+
+CREATE TABLE BasesExternas.DataBi.Subdiario202510 (
+	SucursaldeOrigen varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Fecha smalldatetime NOT NULL,
+	Cuil decimal(11,0) NOT NULL,
+	Nombre nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Credito int NULL,
+	Cuota int NULL,
+	TotalCuota decimal(19,2) NULL,
+	Punitorios decimal(18,2) NOT NULL,
+	CargosServicios decimal(26,2) NULL,
+	TotalCobrado decimal(29,2) NULL,
+	FechaAplicacion smalldatetime NOT NULL,
+	VencimientoCuota smalldatetime NULL,
+	Caja nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaCaja smalldatetime NOT NULL,
+	EmpresaId int NULL
+);
+
+
+-- BasesExternas.DataBi.Tabla_Clientes definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Tabla_Clientes;
+
+CREATE TABLE BasesExternas.DataBi.Tabla_Clientes (
+	CUIL decimal(11,0) NOT NULL,
+	CantidadCreditosActivos int NULL,
+	CantidadCreditosCancelados int NULL,
+	FechaMaxCancelacion smalldatetime NULL,
+	FechaMinLiquidacion smalldatetime NULL,
+	MaxFechaLiq smalldatetime NULL,
+	MaxFechaUltPago smalldatetime NULL,
+	MaxFechaCxlOk smalldatetime NULL,
+	Difcxlvsliq int NULL,
+	DifMesesCancelacion int NULL,
+	Estado varchar(19) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	VectorMora int NULL,
+	CanalVenta nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	OrigenOperacion varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL
+);
+
+
+-- BasesExternas.DataBi.Tabla_Clientes_Summarize definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Tabla_Clientes_Summarize;
+
+CREATE TABLE BasesExternas.DataBi.Tabla_Clientes_Summarize (
+	Fecha date NULL,
+	VectorMora varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CanalVenta varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	OrigenOperacion varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Estado varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cantidad int NULL
+);
+
+
+-- BasesExternas.DataBi.Tipo_Cliente definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Tipo_Cliente;
+
+CREATE TABLE BasesExternas.DataBi.Tipo_Cliente (
+	Cuil varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Cred totales] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Cred Activos] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Cred Cancelados] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	[Tipo Cliente] varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.Usuarios_Sector definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.Usuarios_Sector;
+
+CREATE TABLE BasesExternas.DataBi.Usuarios_Sector (
+	Nombre varchar(500) COLLATE Modern_Spanish_CI_AS NULL,
+	[Login] varchar(500) COLLATE Modern_Spanish_CI_AS NULL,
+	Sector varchar(500) COLLATE Modern_Spanish_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.bkp_foto definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.bkp_foto;
+
+CREATE TABLE BasesExternas.DataBi.bkp_foto (
+	FechaFoto date NULL,
+	[&] varchar(17) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaCuil decimal(11,0) NOT NULL,
+	CreditoNumero int NOT NULL,
+	Sucursal nvarchar(50) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	VectorMora int NULL,
+	VectorPago int NULL,
+	Producto nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	ImporteCuota decimal(18,2) NOT NULL,
+	UltimoPago smalldatetime NULL,
+	PrimerVencimiento smalldatetime NULL,
+	SaldoVencido decimal(38,2) NULL,
+	Capital decimal(38,2) NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstudioExterno nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	FechaUltimoEnvio smalldatetime NULL,
+	ResultadoUltimoEnvio nvarchar(255) COLLATE Modern_Spanish_CI_AS NULL,
+	FechaAsignacion smalldatetime NULL,
+	CategoriaPersona nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Banco nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	DiaCobro int NULL,
+	Cobranza decimal(38,2) NULL,
+	PrimerCuotaImpagaId uniqueidentifier NULL
+);
+
+
+-- BasesExternas.DataBi.consultas_motor_siisa_data definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.consultas_motor_siisa_data;
+
+CREATE TABLE BasesExternas.DataBi.consultas_motor_siisa_data (
+	id uniqueidentifier NOT NULL,
+	fecha date NULL,
+	respuestaMotorId int NOT NULL,
+	resultado nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	estado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	oferta nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	canal nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	topeProducto decimal(18,2) NULL,
+	grupoBanco nvarchar(10) COLLATE Modern_Spanish_CI_AS NULL,
+	planAsignado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	cuotaMaxima decimal(18,2) NULL
+);
+
+
+-- BasesExternas.DataBi.consultas_motor_siisa_data_2 definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.consultas_motor_siisa_data_2;
+
+CREATE TABLE BasesExternas.DataBi.consultas_motor_siisa_data_2 (
+	id uniqueidentifier NOT NULL,
+	fecha date NULL,
+	respuestaMotorId int NOT NULL,
+	resultado nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	estado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	oferta nvarchar(512) COLLATE Modern_Spanish_CI_AS NULL,
+	canal nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	topeProducto decimal(18,2) NULL,
+	grupoBanco nvarchar(10) COLLATE Modern_Spanish_CI_AS NULL,
+	planAsignado nvarchar(50) COLLATE Modern_Spanish_CI_AS NULL,
+	cuotaMaxima decimal(18,2) NULL
+);
+
+
+-- BasesExternas.DataBi.[data] definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.[data];
+
+CREATE TABLE BasesExternas.DataBi.[data] (
+	[&] varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FechaFoto nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	SaldoVencido int NULL,
+	PrimerVencimiento nvarchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.DataBi.fechas_impactos definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.DataBi.fechas_impactos;
+
+CREATE TABLE BasesExternas.DataBi.fechas_impactos (
+	Id int IDENTITY(1,1) NOT NULL,
+	FechaInicio date NOT NULL,
+	FechaFin date NOT NULL,
+	CONSTRAINT PK__fechas_i__3214EC071BDB7198 PRIMARY KEY (Id)
+);
+
+
+-- DataBi.AsignacionMesActualFotos source
+
+CREATE OR ALTER VIEW DataBi.AsignacionMesActualFotos AS
+SELECT 
+    a.*,
+    b.tercerizado,
+    b.nombre,
+    b.documento,
+    b.telefono,
+    b.creditoid,
+    b.ActividadLaboral, 
+    b.CuotasPagasDevengadas,
+    b.PersonaId
+FROM (
+    SELECT * 
+    FROM BasesExternas.DataBi.Foto_Asignaciones 
+    WHERE 
+        YEAR(fechaFoto) = YEAR(GETDATE()) 
+        AND MONTH(fechaFoto) = MONTH(GETDATE())
+) a
+LEFT JOIN (
+    SELECT 
+        creditoid,
+        CASE
+            WHEN b.EmpresaId = 1 THEN 'ARG$-' + CAST(b.credito AS VARCHAR)
+            ELSE 'FINADI-' + CAST(b.credito AS VARCHAR)
+        END AS concat,
+        b.tercerizado,
+        b.nombre,
+        b.documento,
+        b.telefono,
+        b.SituacionLaboralActividad AS ActividadLaboral, 
+        b.CuotasPagasDevengadas,
+        b.PersonaId
+    FROM SmarterFinancial.dbo.BaseCompletaDiaria b
+) b ON a.[&] = b.concat;
+
+
+-- DataBi.ClientesCreditosProxCancelar source
+
+CREATE OR ALTER view databi.ClientesCreditosProxCancelar as 
+WITH CreditosOrdenados AS (
+    SELECT 
+        *,
+        ROW_NUMBER() OVER (
+            PARTITION BY personaid 
+            ORDER BY [Cuotas Impagas] DESC
+        ) AS rn
+    FROM BasesExternas.DataBI.BaseTotal
+    WHERE Estado = 'Activa'
+)
+SELECT *
+FROM CreditosOrdenados
+WHERE rn = 1;
+
+
+-- DataBi.ClientesProxCancelar source
+
+CREATE OR ALTER view DataBi.ClientesProxCancelar as 
+select * 
+from BasesExternas.DataBI.TablaClientes
+where CantidadCreditosActivos >= 1
+and PersonaId not in (select distinct PersonaId from SmarterFinancial.dbo.BaseCompletaDiaria bcd where bcd.CuotasImpagasADevengar > 4);
+
+
+-- DataBi.Consultas_riesgo_last_year source
+
+CREATE OR ALTER view DataBi.Consultas_riesgo_last_year as 
+SELECT a.[CreditoId]
+      ,[Fecha] AS 'Fecha Gestion'
+      ,a.[Responsable]
+      ,[Comentarios]
+      ,b.[Descripcion] 
+      ,c.Credito
+      ,c.Documento
+      ,CASE WHEN b.Descripcion IN ('Para Liquidar') THEN 'Legajos' ELSE 'Cupos' END AS 'Sector'
+      ,tmr.Descripcion as MotivoRechazo
+  FROM [SmarterFinancial].[dbo].[CreditosLogEstados] a 
+  LEFT JOIN [SmarterFinancial].[dbo].[TiposSubEstadoCredito] b
+  ON a.SubEstadoId = b.Id
+  LEFT JOIN SmarterFinancial.dbo.Creditos c2 
+  on a.CreditoId = c2.Id 
+  LEFT JOIN SmarterFinancial.dbo.TiposMotivoRechazo tmr 
+  on tmr.Id = c2.MotivoRechazoId 
+  LEFT JOIN [SmarterFinancial].[dbo].[BaseCompletaDiaria] c
+  ON a.CreditoId = c.CreditoId
+  WHERE a.Fecha BETWEEN DATEADD(MONTH, -12, GETDATE()) AND GETDATE()
+  AND b.Descripcion IN ('Cupo Aprobado','Rechazada','Cupo Modificado','Para Liquidar','Para Transferir')
+UNION
+SELECT a.[CreditoId]
+      ,[Fecha] AS 'Fecha Gestion'
+      ,a.[Responsable]
+      ,[Comentarios]
+      ,b.[Descripcion]
+      ,c.Credito
+      ,c.Documento
+      ,'Cupos' AS 'Sector',
+      null as 'MotivoRechazo'
+  FROM [SmarterFinancial].[dbo].[CreditosLogAcciones] a 
+  LEFT JOIN [SmarterFinancial].[dbo].[TipoAccionLogCredito] b
+  ON a.AccionId = b.Id
+  LEFT JOIN [SmarterFinancial].[dbo].[BaseCompletaDiaria] c
+  ON a.CreditoId = c.CreditoId
+  WHERE a.Fecha BETWEEN DATEADD(MONTH, -12, GETDATE()) AND GETDATE()
+  AND b.Descripcion = 'Asignación de Cupo';
+
+
+-- DataBi.Mails source
+
+CREATE OR ALTER view DataBI.Mails as 
+select distinct personaid
+from (
+select *
+from SmarterFinancial.dbo.PersonasDatosContacto
+where email NOT IN
+('','','','****','*****','*******','-','–','—','—-','—–','——','————','———————','.','..','//','///','/////////////','/////////////////////','0','00','000','0000','000000','0000000','00000000','02657-421884','0280
+154306217','03515527536','03571-15539819','03772-','0383154940528','1','11','1157214258','1537603521','2616163899','2625-15638533','3482
+221773','3755-207085','380','44274097','4637020','56','<','@NO
+TIENE','A','AGIMAIL','AGMAIL','AGMIL','ALA.SEBASTIAN.GONZEBAT.COM','ALDI
+TIZI AGUS','AMALIA SUAREZ','AMARILLA
+FERNADO','AMINOE16HOTMAIL.COM','ANALOPEZ
+LIVE.COM.AR','ANAPEENA3414@GMAIL/FB: NO TIENE','ANDREA CACERES','ANDREA
+HAYDEE ARIAS','ANGELOFF YAMINA','ARABELMILAGROS@GMAIL.COM/FB: NO
+TIENE','BRIANBORJES','CARITO SOSA','CARLOS EDUARDO PAEZ','CARLOS
+RAMIREZ','CATALINA','CHECHO_RIKIHOTMAIL.COM_','CLARA
+MARTINEZ','CLARAFLEITAS@OUTLOOK.COM.AR/ FB: NO TIENE','CONSUELO
+BELEN','CRISTIAN BURGOS','CRISTIAN D''ALLEGRI','CRISTIAN
+PORTILLO','CUÑADO','DAMIAN88GN”GMAIL.COM','DANYPEREZ_160584?OUTLOOK.COM.AR','DEENOEMI
+LEGUIZAMON','DIBKERIM201664GMAIL.COM','DISCAPACIDAD','ELCORRENTINO86@HOTMAIL.COM/FB:NO
+TIENE','ELTANOLIBONATTOLUISEDUARDO','ELYYGENARO','EMANUELCAR19
+GMAIL.COM','EMANUELOVIEDO52@GMAIL.COM/REDES: NO TIENE','EMI LY','EMILIO
+RODRIGUEZ','ESTEBAN BOGADO','EVELYN VEGA','EZEQUIEL.AR3@GMAIL.COM/FB: NO
+UTILIZA','FABII_CHAVELAHOTMAIL.COM','FACE ANA LIA VACA','FACE DIEGO
+OLIVERA','FACE MONICA GONZALEZ','FACE: JULIA GONZALEZ','FACE:ANDREA
+CERPA','FACE:MONICAALMUA','FACEBOOK NELIDA SALTO','FACEBOOK: ROJAS
+JONY','FAMILIAR','FATIMA SILVA','FAVIAN','FB: BETRIZ ELVIRA
+CEPEDA','FEDEALEJA1322089QGMAIL.COM','FEDE_95_HOTMAIL.COM','FLORCABJ','FRANCISCO','FRANCISCOJAVIERR82320@GMAIL.COM/FB:
+NO TIENE','GABRIEL BRANDAN','GABRIELASOLEDADUARTE54@GMAIL.COM/FB: NO
+TIENE','GABRIEL_UTN@HOTMAIL.COM/ FB: NO TIENE','GALLARDO, ANA','GAMARRA
+AGOSTINA','GAMIL','GASTON CAIGUARA','GAUNA
+DALMA','GISELAVERONICACABRERA.GMAIL.COM','GONZALEZ
+IBAN','GONZALEZJANETMARIBEL@GMAIL.COM/FB: NO
+TIENE','GRACIELAPUEBLA.COM','GUERRERO
+CRISTIAN','GUSTAVO-020386','GUZMANMARY','H','HAR.ROMANOCG62ÅGMAIL.COM','HIJA','HORTENSIACONSUELOBERGONDO@GMAIL.COM/FB:
+NO TIENE','IMPORTE DE LA CUOTA 1340','INCORRECTO EL QUE INFORMA EN EL
+LEGAJO','INGRID SOTO','ISABEL RAMIREZ','JAQUEKÇLINA ZABLOCKY','JESSIK
+ANTONELLA TEO','JOSE ENRIQUE','JOSESITO DS','JOSUE GRANATE','JUAN
+NANUELCARRIZOFACEBOOK','JUBI Y PENSION','JULIO FLORES/TT JULIO
+LESCANO','KARINA MONDACA','LALA GEREZ','LB-CARRERAHOTMAIL.COM','LEANDRO
+ARCE','LEIVA LILIANA
+NOEMI','LEOLAZARTE-HOTMAIL.COM','LEONARDODAMIANMARTINHO','LESCANO_DAIANA','LEZICHCOFF
+TEODORA LUCIA','LILYLM1?4YAHOO.COM.AR','LLQJJJ.COM','LORENA
+NOEMI','LUCASGALARDO018','LUCIANO
+CROCE','LUCIANO1392HOTMAIL.COM','LUDMILA.190390GMAIL.COM','LUIS ALBERTO
+ENCINA','LUIS GONZALEZ','MADELHUMO2HOTMAIL.COM','MADRE','MAIL QUE FIGURA
+EN EL LEG ES INCORRECTO','MANTENIMIENTO@LAVADEROBANFIELD.COM.AR/FB: NO
+TIENE','MARIAALEJANDRABERMUDEZHOTMAIL.COM','MARIANA LAREGUETA','MARIO
+AGUIRRE (FACEBOOK)','MARIOO.DANI.GAITAN.COM','MARTINEZ MARIANO
+ADRIAN','MASEFECTIVOELEXITO.GMAIL.COM','MATIAS
+FARIAS','MATIAS.DESANTIAGO','MATIASRODRIGUEZ','MATYGOMEZ','MAXI_8105HOTMAIL.COM','MDA_AULOOK.COM','MIGUELMOYANO03GMAIL.COM','MIGUELVIDELA','MORENONATALIASOLEDAD','MSDASSORI@GMAIL.COM/FB:
+NO TIENE','N','N O POSEE','N O TIENE','NACHA AYALA GODOY','NELSON
+BENITEZ','NINGUNO','NO','NO POSEE','NO POSEEE','NO RECUERDA','NO
+TIENE','NO TILIZA','NO UITILIZA','NO UITLIZA','NO USA','NO USAN','NO
+USAS','NO UTILIZA','NO UTILIZA MAIL','NO UTILIZAN','NO UTILZA','NO
+CUENTA CON TAL','NO INFORMA','NO INFORMADO','NO INOFRMA','NO LO
+RECUERDA','NO LO USA','NO POSE','NO POSEE','NO POSEE CORREO','NO POSEE/
+NO USA FACE','NO POSEE4','NO POSEE@','NO POSEE@HOTMAIL.COM','NO
+POSEE@MAIL','NO POSEER','NO POSEO','NO POSSE','NO PÒSEE','NO
+RECUERDA.','NO RECUERDA/ LO USA','NO REGISTRA','NO SE ACUERDA','NO SE
+USA','NO TIEN E','NO TIENE','NO TIENE (COCO LDZ)','NO TIENE / FACE NO
+USA','NO TIENE / FB: NO TIENE','NO TIENE / FB: SOLEDAD','NO TIENE / NO
+USA FACE','NO TIENE // NO USA','NO TIENE /FB: NO TIENE','NO TIENE
+MAIL','NO TIENE.','NO TIENE/ FB: NO TIENE','NO TIENE/ FB: ALMA RUTH
+MAIDANA','NO TIENE/ FB: ELISA TORRES','NO TIENE/ FB: FLORES NOELIA','NO
+TIENE/ FB: GONZALEZ MARIA','NO TIENE/ FB: JESI PRIS DAMA','NO TIENE/ FB:
+JULIO ALBERTO','NO TIENE/ FB: MARIA LUJAN GIMENEZ','NO TIENE/ FB: NO
+TIENE','NO TIENE/ FB: NO TIENW','NO TIENE/ FB: ROMINA FERNANDEZ','NO
+TIENE/ NO TIENE FB','NO TIENE/ REDES SOCIALES: NO TIENE','NO TIENE/
+TURTURICI MILAGROS','NO TIENE/FB: GLADYS ARIAS','NO TIENE/FB:
+MARIA300','NO TIENE/FB: NO TIENE','NO TIENE/FB: NO USA','NO
+TIENE/FB:CARINA CARPIO','NO TIIENE','NO TINE','NO TIRNE','NO
+ULTILIZA','NO US','NO USA','NO USA -','NO USA MAIL USA FACEBOOK// ES
+NICOLAS TABOADA','NO USA// NO TIENE FAMILIAR','NO USAS','NO
+UTILIUZA','NO UTILIZA','NO UTILZA','NO UTIZA','NOE ROLON','NOELIA
+BENITEZ','NOELIALLODRA','NOMPOSEE','NOPOSEE','NORAAVILA823@GMAIL.COM/FB:
+NO TIENE','NORMA6731317','NOT
+IENE','NOTIEN','NOUSA','O','OLGAISABELOLGUIN','ORTIZ,
+YESICA','OSVALDOLAMAS79QGMAIL.COM','OVIEDOVANESA','PABLOMARINA265@YAHOO.COM.AR/FB:
+NO TIENE','PABLORIVERO_92OULOK.ES','PAEZ OSCAR','PAMELIN
+MARIA','PANARALO JAVIER ALEJANDRO','PASCUCCIMIGUEL.CO','PENSION X
+VIUDEZ','PFAMARTIEZ29GIMAIL.COM','PROBLEMA CINTURA','Q','QUILMES
+FA','RAUL41037GMAIL.COM','RICHII DE MAXIMO PAZ','RIVERO
+NORMA','ROCY15_HOTMAIL.COM','ROMAN LUNA','ROSA DE V.HUDSON','ROSA
+GUTIERREZ','ROXANA CASTRO','ROXY
+RAMIREZ','S/N','SABRINAESPARZA','SALAZAR, DAIANA LEISA MARIBEL','SANDRA
+SOTO','SANDRABORCIAHOTMAIL.COM','SERGIO LUCIANA ALISON
+FACEBOOK','SILVIAARAOZ75QGMAIL.COM','SUSANA BARRANCOS','TAMARA
+MACIEL','TANAMOROCHA69EHOTMAIL.COM','TIENE FACE : ELIZABETH
+LAZARTE','TIENE PERO NO LO RECUERDA','TT ES MONOTRIBUTISTA','VANE
+FERNANDEZ','VANESA_2011_SAUCEDOHOTMAIL.COM','VERONICA
+LANDRIEL','VERONICA TORENA
+DANYY','VERONICA.VITASSE6?GIMAIL.COM','VERONICACASTILLO99YAHOO.COM.AR','VICTORLEONIDAS156GMAIL.COM','VIDALSB25_
+64GMAIL.COM','VILMAYANINAVILLALBA','VIVE EN EL
+LABORAL','VIVIANAALEJANDRASANDOVAL
+FACEBOOK','VIVIANADELROJO','WALTERSAYAGO78?4HOTMAIL.COM','X','XX','XXXX','XXXXXXXX','Y','YADIA
+MELO GARCIA','YAELBLANCO926@GMAIL.COM/FB: NO TIENE','YIYI LANUS','ZABALA
+LILIANA
+EDITH','amail','asdf','cacereslidaraquel','facundoadrianbarandillagmail.com','fernando_gmail.com','gmail','joaquincarrasco98hotmail.com','m','maildelcliente','nan','no
+deja','no tiene@hotmail.com','notiene','xd','º')) as sub 
+where email is not null;
+
+
+-- DataBi.PruebaReasignacion source
+
+CREATE OR ALTER view DataBi.PruebaReasignacion as 
+SELECT 
+    fa.fechafoto, 
+    fa."&", 
+    fa.PersonaCuil,
+    fa.CreditoNumero,
+    fa.primervencimiento AS primervencimientoinicial,
+    fa2.primervencimiento AS primervencimientosecundario
+-- INTO #prueba
+FROM (
+    SELECT * 
+    FROM BasesExternas.DataBi.Foto_Asignaciones 
+    WHERE DAY(fechafoto) = 1
+) fa
+LEFT JOIN (
+    SELECT 
+        fechafoto, 
+        "&", 
+        primervencimiento
+    FROM BasesExternas.DataBi.Foto_Asignaciones 
+    WHERE DAY(fechafoto) = 5
+) fa2 
+    ON fa.[&] = fa2.[&]
+WHERE 1 = 1
+  AND CAST(fa.primervencimiento AS DATE) < '2025-07-01'
+  AND CAST(fa2.primervencimiento AS DATE) = '2025-07-01';
+
+
+-- DataBi.Subdiario source
+
+CREATE OR ALTER VIEW DataBi.Subdiario AS
+SELECT * FROM DataBi.VistaSubdiario
+UNION
+SELECT * FROM DataBi.SubdiarioActual;
+
+
+-- DataBi.SubdiarioActual source
+
+-- DataBi.SubdiarioActual source
+
+-- DataBi.SubdiarioActual source
+
+-- DataBi.SubdiarioActual source
+
+-- DataBi.SubdiarioActual source
+
+CREATE OR ALTER VIEW DataBi.SubdiarioActual as
+SELECT 
+    TCV.Descripcion AS SucursaldeOrigen,
+    CV.Nombre AS CanalVenta,
+    P.Fecha,
+    PER.Cui AS Cuil,
+    PER.Nombre,
+    CR.Numero AS Credito,
+    CR.Id as CreditoId,
+    CC.Cuota,
+    PA.Capital + PA.Interes AS TotalCuota,
+    PA.Punitorios,
+    PA.Cargo1 + PA.Cargo2 + PA.Cargo3 + PA.Cargo4 + PA.Cargo5 + PA.Cargo6 + PA.Cargo7 + PA.Cargo8 + PA.Cargo9 AS CargosServicios,
+    PA.Capital + PA.Interes + PA.Punitorios + 
+        PA.Cargo1 + PA.Cargo2 + PA.Cargo3 + PA.Cargo4 + PA.Cargo5 + 
+        PA.Cargo6 + PA.Cargo7 + PA.Cargo8 + PA.Cargo9 AS TotalCobrado,
+    P.FechaAlta AS FechaAplicacion,
+    CC.Vencimiento1 AS VencimientoCuota,
+    CAJ.Descripcion AS Caja,
+    T.FechaCaja,
+    BC.EmpresaId
+FROM SmarterFinancial.dbo.Pagos P
+INNER JOIN SmarterFinancial.dbo.PagosAplicacion PA
+    ON PA.PagoId = P.Id AND PA.NotaDebitoId IS NULL
+INNER JOIN SmarterFinancial.dbo.TiposOrigenPago TOPAG
+    ON TOPAG.Id = P.OrigenPagoId
+INNER JOIN SmarterFinancial.dbo.Personas PER
+    ON PER.Id = P.PersonaId
+INNER JOIN SmarterFinancial.dbo.Transacciones T
+    ON T.Id = P.TransaccionId AND T.Baja = 0
+INNER JOIN SmarterFinancial.dbo.Sucursales SUCCOB
+    ON SUCCOB.Id = T.SucursalId
+LEFT OUTER JOIN SmarterFinancial.dbo.PersonasEmpleos PE
+    ON PE.PersonaId = PER.Id AND PE.Orden = 1
+LEFT OUTER JOIN SmarterFinancial.dbo.CreditosCuotas CC
+    ON CC.Id = PA.CuotaId
+LEFT OUTER JOIN SmarterFinancial.dbo.Creditos CR
+    ON CR.Id = CC.CreditoId
+LEFT OUTER JOIN (select distinct CreditoId, EmpresaId from SmarterFinancial.dbo.BaseCompletaDiaria) BC 
+	on CR.Id = BC.CreditoId
+LEFT OUTER JOIN SmarterFinancial.dbo.Sucursales SUCCRE
+    ON SUCCRE.Id = CR.SucursalId
+LEFT OUTER JOIN SmarterFinancial.dbo.CanalesVenta CV
+    ON CV.Id = CR.CanalVentaId
+LEFT OUTER JOIN SmarterFinancial.dbo.EstudiosExternos EE
+    ON EE.Id = CR.EstudioId
+LEFT OUTER JOIN SmarterFinancial.dbo.TiposEstadoCredito TEC
+    ON TEC.Id = CR.EstadoId
+LEFT OUTER JOIN SmarterFinancial.dbo.AsignacionesGestionMora AGM
+    ON AGM.PersonaId = PER.Id
+LEFT OUTER JOIN SmarterFinancial.dbo.SituacionesInicioMes SIM
+    ON SIM.CreditoId = CR.Id
+LEFT OUTER JOIN SmarterFinancial.dbo.Cajas CAJ
+    ON CAJ.Id = T.CajaId
+LEFT OUTER JOIN SmarterFinancial.dbo.VentasCartera VC
+    ON VC.Id = CR.VentaCarteraId
+INNER JOIN SmarterFinancial.dbo.CreditosDatosAdicionales CDA
+    ON CR.Id = CDA.CreditoId
+LEFT OUTER JOIN SmarterFinancial.dbo.LogProcesoArchivoDetalle LPD
+    ON LPD.TransaccionProcesoId = P.TransaccionId
+LEFT OUTER JOIN SmarterFinancial.dbo.PersonasDomicilios PD
+    ON PD.PersonaId = PER.Id AND PD.Orden = 1
+INNER JOIN SmarterFinancial.dbo.TiposCanalVenta TCV
+    ON TCV.Id = CV.TipoCanalVentaId
+WHERE 
+    (
+        (YEAR(P.Fecha) = YEAR(GETDATE()) AND MONTH(P.Fecha) = MONTH(GETDATE())) OR
+        (YEAR(P.Fecha) = YEAR(DATEADD(MONTH, -1, GETDATE())) AND MONTH(P.Fecha) = MONTH(DATEADD(MONTH, -1, GETDATE())))
+    );
+
+
+-- DataBi.TablaClientes source
+
+CREATE OR ALTER view DataBI.TablaClientes as
+SELECT
+    bd.[Cuil] AS CUIL,
+    bd.PersonaId,
+    SUM(CASE WHEN bd.[EstadoDescripcion] = 'Activa' THEN 1 ELSE 0 END) AS CantidadCreditosActivos,
+    SUM(CASE WHEN bd.[EstadoDescripcion] = 'Cancelada' THEN 1 ELSE 0 END) AS CantidadCreditosCancelados,
+    MAX(cr.[FechaCancelacion]) AS FechaMaxCancelacion,
+    MIN(cr.[FechaLiquidacion]) AS FechaMinLiquidacion,
+    MIN(cr.[FechaCancelacion]) AS FechaMinCancelacion,
+    MAX(cr.[FechaLiquidacion]) AS FechaMaxLiquidacion,
+    MAX(bd.[FechaLiquidacion]) as 'MaxFechaLiq',
+    MAX(bd.[FechaUltimoPago]) as 'MaxFechaUltPago'
+FROM
+    [SmarterFinancial].[dbo].[BaseCompletaDiaria] bd
+JOIN
+    [SmarterFinancial].[dbo].[Creditos] cr ON bd.[CreditoId] = cr.[Id]
+GROUP BY
+    bd.[Cuil], bd.PersonaId;
+
+
+-- DataBi.Vendedor source
+
+CREATE OR ALTER view DataBI.Vendedor as
+select distinct id as CreditoId, lower(ResponsableIngreso) Vendedor 
+from SmarterFinancial.dbo.Creditos
+where ResponsableIngreso <> 'admin'
+and estadoid in (10, 99);
+
+
+-- DataBi.VistaSituacionesInicioMes source
+
+CREATE OR ALTER VIEW DataBi.VistaSituacionesInicioMes
+        AS
+        SELECT * FROM DataBi.[SituacionesInicioMes202501] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202502] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202503] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202504] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202505] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202507] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202508] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202509] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202510] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202511] UNION ALL SELECT * FROM DataBi.[SituacionesInicioMes202512];
+
+
+-- DataBi.vw_Consultas_motor_siisa_daily source
+
+CREATE OR ALTER view DataBi.vw_Consultas_motor_siisa_daily as 
+WITH datosXML AS (
+    SELECT
+        C.ID,
+		C.Fecha,
+		C.RespuestaMotorId,
+        V.xmlVar.value('key[1]', 'NVARCHAR(MAX)') AS Clave,
+        V.xmlVar.value('value[1]', 'NVARCHAR(MAX)') AS Valor
+    FROM
+        [SmarterFinancial].[dbo].[ConsultasMotorSiisa] AS C
+        CROSS APPLY C.RespuestaMotor.nodes('/PolicyExecutionRequest/variable') AS V(xmlVar)
+)
+SELECT
+    ID,
+	Fecha,
+	RespuestaMotorId,
+    MAX(CASE WHEN Clave = 'pol_cliente' THEN Valor END) AS pol_cliente,
+    MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA' THEN Valor END) AS pol_siisa_maxBCRA,
+	MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA12m' THEN Valor END) AS pol_siisa_maxBCRA12m,
+	MAX(CASE WHEN Clave = 'siisa_cant1s' THEN Valor END) AS siisa_cant1s,
+	MAX(CASE WHEN Clave = 'siisa_cant2s' THEN Valor END) AS siisa_cant2s,
+	MAX(CASE WHEN Clave = 'siisa_cant3s' THEN Valor END) AS siisa_cant3s,
+	MAX(CASE WHEN Clave = 'siisa_cant4s' THEN Valor END) AS siisa_cant4s,
+	MAX(CASE WHEN Clave = 'siisa_cant5s' THEN Valor END) AS siisa_cant5s,
+	MAX(CASE WHEN Clave = 'siisa_cant6s' THEN Valor END) AS siisa_cant6s,
+	MAX(CASE WHEN Clave = 'siisa_sesModelo ' then Valor end) AS siisa_scorePoblacion,
+	MAX(CASE WHEN Clave = 'pol_siisa_sesModelo' then Valor end) AS pol_siisa_scorePoblacion
+FROM
+    datosXML
+WHERE year(Fecha) = year(getdate()) and month(fecha) = month(getdate()) and day(fecha) = day(getdate())
+GROUP BY
+    ID, Fecha, RespuestaMotorId;
+
+
+-- DataBi.vw_GestionesTareas source
+
+CREATE OR ALTER view DataBi.vw_GestionesTareas as
+select a.Id, a.Descripcion Tarea, b.Descripcion TipoGestion
+from SmarterFinancial.dbo.TareasGestion a
+inner join SmarterFinancial.dbo.TiposGestion b
+on a.TipoGestionId = b.Id;
+
+
+-- DataBi.vw_Gestiones_Atencion_Cliente source
+
+CREATE OR ALTER   view DataBI.vw_Gestiones_Atencion_Cliente as 
+SELECT 
+	distinct GestionId,
+	PersonaId,
+	Fecha,
+	Responsable,
+	Canal,
+	Tarea,
+	Respuesta,
+	TipoGestion,
+	sub_sector
+FROM (
+    SELECT 
+        a.id GestionId,
+        a.PersonaId,
+        a.Fecha, 
+        b.Nombre as Responsable,
+        b.Sector,
+        c.Descripcion as Canal,
+        case
+            when lower(d.Descripcion) in ('llamada saliente', 'llamado saliente') then 'llamado saliente'
+            when lower(d.Descripcion) in ('llamada entrante', 'llamado entrante') then 'llamado entrante'
+            else lower(d.Descripcion)
+        end as Tarea, 
+        lower(e.Descripcion) as Respuesta,
+        f.TipoGestion,
+        case when lower(TipoGestion) in ('encuesta de calidad', 'calidad post-venta') then 'Post venta' else 'Atencion al cliente' end as sub_sector        
+    FROM SmarterFinancial.dbo.GestionesMora a
+    INNER JOIN BasesExternas.dbo.UsuarioSector b
+        ON UPPER(a.responsable) = UPPER(b.Login)
+    LEFT JOIN SmarterFinancial.dbo.TiposCanalVenta c 
+        ON a.CanalVentaId = c.Id
+    LEFT JOIN SmarterFinancial.dbo.TareasGestion d 
+        ON a.TareaId = d.Id 
+    LEFT JOIN SmarterFinancial.dbo.RespuestasGestion e 
+        ON a.RespuestaId = e.Id 
+    left join BasesExternas.DataBi.vw_GestionesTareas f
+	on a.TareaId = f.id
+    WHERE a.fecha >= DATEADD(MONTH, -3, GETDATE())
+      AND b.Sector = 'Atención al cliente y Post Venta'
+) as SUB
+WHERE Tarea IN (
+    'llamada saliente',
+    'llamado saliente', 
+    'llamada entrante',
+    'llamado entrante',
+    'whatsapp teleprom',
+    'whatsapp flota',
+    'mail'
+)
+AND 
+	lower(TipoGestion) IN (
+	'atencion al cliente',
+	'encuesta de calidad',
+	'calidad post-venta'
+);

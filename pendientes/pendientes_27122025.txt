@@ -1,0 +1,27 @@
+PENDIENTES - 27/12/2025
+========================
+
+COMPLETADOS:
+
+1. ACTUALIZAR INSTRUCCIONES_CLAUDE.md ✓
+   - Cambiar rutas a la nueva estructura (contexto/, desarrollos/, desarrollos_ia/) ✓
+   - Agregar seccion de GESTION DE PENDIENTES (formato pendientes_DDMMYYYY.txt) ✓
+   - Agregar seccion de DESARROLLOS CON IA (obligatorio CONTEXTO_CLAUDE.txt en cada proyecto) ✓
+
+2. ARCHIVOS POWER BI ✓
+   - reporteinfo.md generados para los 21 reportes ✓
+
+3. CONTEXTO_CLAUDE.txt EN PROYECTOS IA ✓
+   - desarrollos_ia/analisis_sueldos/CONTEXTO_CLAUDE.txt ✓
+
+PENDIENTE PARA FUTURO (cuando esten disponibles):
+- SQL DDLs: desarrollos/sql/bases_externas/ y desarrollos/sql/smarter_financial/
+
+ESTRUCTURA ACTUAL COMPLETADA:
+- _config/INSTRUCCIONES_CLAUDE.md
+- contexto/organizacion/ (empresa.txt, formas_trabajo.txt, glosario_negocio.txt)
+- desarrollos/powerbi/ (21 reportes con reporteinfo.md)
+- desarrollos/sql/bases_externas/ (pendiente DDLs)
+- desarrollos/sql/smarter_financial/ (pendiente DDLs)
+- desarrollos_ia/analisis_sueldos/ (completo con CONTEXTO_CLAUDE.txt)
+- pendientes/

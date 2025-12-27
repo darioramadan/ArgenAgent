@@ -1,0 +1,66 @@
+CONTEXTO ANALISIS SUELDOS - ARGENPESOS
+======================================
+Fecha: 26/12/2024 (actualizado)
+Original: 11/12/2024
+
+ARCHIVOS:
+- analisis_sueldos.csv: Dataset original (154,253 reg, 57,318 personas)
+- sueldos_ultimo.csv: Deduplicado por PersonaId (ultimo FechaIngreso)
+- analisis_sueldos_graficos.py: Script graficos (ejecutar local)
+- analisis_outliers.py: Script deteccion outliers
+- INFORME_CONSOLIDADO_SUELDOS.txt: Informe original
+- INFORME_CONSOLIDADO_SUELDOS_v2.txt: Informe + aperturas OrigenOperacion/Sucursal
+- COMPARATIVA_INGRESOS_DECISION.txt: 10 razones pro/contra cada columna
+- analisis_sueldos_informe.txt: Informe resumido
+- analisis_sueldos_ultimo_registro.txt: Analisis solo ultimo registro
+- mensaje gpt.txt: Resumen ejecutivo
+
+SQL/:
+- DDL BaseCompletaDiaria.txt: Estructura tabla origen (134 columnas)
+- view_analisis_sueldos.txt: Vista que genera el CSV con buckets
+- consideracion.txt: WHERE con filtro ML
+- queries_validacion_sueldos.sql: Queries para validar en BD
+
+MAPEO COLUMNAS CSV <-> SQL:
+CSV                    | SQL (BaseCompletaDiaria)
+-----------------------|-------------------------
+IngresoNeto            | Ingresos
+IngresoConsiderado     | IngresoBase
+EmpleadorCredito       | EmpleadorCredito
+PersonaId              | PersonaId
+FechaIngreso           | FechaIngreso
+OrigenOperacion        | OrigenOperacion
+Sucursal               | Sucursal
+
+TABLAS/VISTAS:
+- SmarterFinancial.dbo.BaseCompletaDiaria (tabla origen)
+- ml.vw_analisis_sueldos_bna (vista del CSV)
+- BasesExternas.ML.vw_filtro_ml (filtro poblacion)
+
+HALLAZGOS CLAVE:
+1. Ingresos (Neto) mas confiable que IngresoBase (Considerado)
+2. IngresoBase 25-43% en cero (inutilizable)
+3. Calidad EMPEORA en ultimos registros
+4. Outliers Ingresos >$10M son errores (27330930778, 1111111111)
+5. ANSES=76% cartera; Fuerzas/Tesoreria >70% IngresoBase en cero
+
+HALLAZGOS POR ORIGEN OPERACION (v2):
+6. Comercializador (57.7%): IngresoNeto EXCELENTE (0.3% ceros)
+7. Sucursal (24%): IngresoNeto MUY BUENO (0.9% ceros)
+8. Online (3.7%): IngresoNeto MUY BUENO (0.7% ceros)
+9. COMERCIO (14.6%): ALERTA - 34.6% IngresoNeto en cero (investigar)
+
+HALLAZGOS POR SUCURSAL (v2):
+10. CASA CENTRAL (66%): IngresoNeto aceptable (6.9-12.8% ceros)
+11. CASA CENTRAL - FINADI: PROBLEMATICO (18-25% IngresoNeto ceros)
+12. Sucursales FINADI (otras): EXCELENTE (0.1-1.4% ceros)
+13. Sucursales NO-FINADI: Bueno (0.5-4% ceros)
+
+DEDUP SQL:
+ROW_NUMBER() OVER (PARTITION BY PersonaId ORDER BY FechaIngreso DESC) AS rn
+WHERE rn = 1
+
+RECOMENDACION FINAL:
+- Usar Ingresos (IngresoNeto), filtrar >$10M
+- Canal COMERCIO requiere investigacion (45% ceros en ultimo reg)
+- CASA CENTRAL - FINADI requiere revision especifica

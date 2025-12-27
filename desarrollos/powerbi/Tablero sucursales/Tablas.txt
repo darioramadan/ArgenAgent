@@ -1,0 +1,289 @@
+Base ventas
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT * FROM BaseTotal#(lf) WHERE case when [Fecha Liquidacion] is null then [Fecha Alta] else [Fecha Liquidacion] end >= cast(concat(year(getdate()), '-', month(getdate()), '-', 1) as date)"]),
+    #"Consultas combinadas" = Table.NestedJoin(Origen, {"Credito"}, Botones, {"credito"}, "Botones", JoinKind.LeftOuter),
+    #"Se expandió Botones" = Table.ExpandTableColumn(#"Consultas combinadas", "Botones", {"credito"}, {"Botones.credito"}),
+    #"Filas filtradas" = Table.SelectRows(#"Se expandió Botones", each ([Botones.credito] = null)),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL","SAN MIGUEL 2",Replacer.ReplaceValue,{"Canal Sin Finadi"}),
+    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta", "Canal Sin Finadi"})
+in
+    #"Valor reemplazado4"
+
+Objetivos
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBiArgencred/Documentos%20compartidos/Projects%202023/Finanzas/Proyectado/Datas%20sources/Objetivos.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Sucursal", type text}, {"Objetivo", Currency.Type}, {"Fecha", type date}}),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Fecha"}),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas quitadas","FLORENCIO VARELA","VARELA 1",Replacer.ReplaceText,{"Sucursal"})
+in
+    #"Valor reemplazado"
+
+Venta Celulares
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/FinadiComprasArgenCompras-Auditoria/Documentos%20compartidos/General/VENTA%20CELULARES%20NOVIEMBRE%202%20.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"FECHA", type date}, {"ORIGEN", type text}, {"CANAL VENTA", type text}, {"PRODUCTO", type text}, {"IMEI", Int64.Type}, {"MONTO REAL", type number}, {"MEDIOS DE COBRO", type text}}),
+    #"Filtered Rows" = Table.SelectRows(#"Tipo cambiado", each ([FECHA] <> null)),
+    #"Personalizada agregada" = Table.AddColumn(#"Filtered Rows", "Filtro fecha", each if [FECHA] >= #date(Date.Year(DateTime.LocalNow()), Date.Month(DateTime.LocalNow()), 1 ) then 1 else 0),
+    #"Filas filtradas" = Table.SelectRows(#"Personalizada agregada", each ([Filtro fecha] = 1)),
+    #"Removed Other Columns" = Table.SelectColumns(#"Filas filtradas",{"FECHA", "ORIGEN", "CANAL VENTA", "PRODUCTO", "IMEI", "MONTO REAL", "MEDIOS DE COBRO", "TipoProducto"}),
+    #"Sorted Rows" = Table.Sort(#"Removed Other Columns",{{"FECHA", Order.Descending}}),
+    #"Texto en mayúsculas" = Table.TransformColumns(#"Sorted Rows",{{"CANAL VENTA", Text.Upper, type text}}),
+    #"Texto recortado" = Table.TransformColumns(#"Texto en mayúsculas",{{"CANAL VENTA", Text.Trim, type text}}),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Texto recortado","F. ","FLORENCIO ",Replacer.ReplaceText,{"CANAL VENTA"}),
+    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","SOLANO","SAN FRANCISCO SOLANO",Replacer.ReplaceText,{"CANAL VENTA"}),
+    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","SAN MIGUEL","SAN MIGUEL 2",Replacer.ReplaceText,{"CANAL VENTA"})
+in
+    #"Valor reemplazado2"
+
+Objetivos Argencompras
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBiArgencred/Documentos%20compartidos/Projects%202023/Finanzas/Proyectado/Objetivos.xlsx"), null, true),
+    Hoja2_Sheet = Origen{[Item="Hoja2",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja2_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Sucursal", type text}, {"Objetivo", Int64.Type}}),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","F. ","FLORENCIO ",Replacer.ReplaceText,{"Sucursal"}),
+    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","SOLANO","SAN FRANCISCO SOLANO",Replacer.ReplaceText,{"Sucursal"}),
+    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","SAN MIGUEL","SAN MIGUEL 2",Replacer.ReplaceText,{"Sucursal"})
+in
+    #"Valor reemplazado2"
+
+Dim Feriados
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBI2/Documentos%20compartidos/General/FeriadosDim.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha", type date}, {"motivo", type text}, {"tipo", type text}})
+in
+    #"Tipo cambiado"
+
+dim_canalventa_consumo_sucu
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select distinct CanalVenta#(lf)from SmarterFinancial.dbo.BaseCompletaDiaria bcd #(lf)where CanalVenta like '%ARGEN COMPRAS%' or CanalVenta like '%FINADI COMPRAS%'"]),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"CanalVenta", "Canal Venta Sucursal Consumo"}}),
+    #"Filas filtradas" = Table.SelectRows(#"Columnas con nombre cambiado", each ([Canal Venta Sucursal Consumo] <> " ONLINE - ARGEN COMPRAS " and [Canal Venta Sucursal Consumo] <> "COMER-JAVIER TEJERINA ARGEN COMPRAS" and [Canal Venta Sucursal Consumo] <> "COMER-MARIANA ROJAS QUIROZ ARGEN COMPRAS")),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta Sucursal Consumo"})
+in
+    #"Valor reemplazado"
+
+Asig_MesActual
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="WITH Base AS (#(lf)    SELECT #(lf)        creditoid,#(lf)        CASE#(lf)            WHEN b.EmpresaId = 1 THEN 'ARG$-' + CAST(b.credito AS VARCHAR)#(lf)            ELSE 'FINADI-' + CAST(b.credito AS VARCHAR)#(lf)        END AS 'concat',#(lf)        b.tercerizado,#(lf)        b.nombre,#(lf)        b.documento,#(lf)        b.telefono,#(lf)        b.SituacionLaboralActividad ActividadLaboral, #(lf)        b.CuotasPagasDevengadas,#(lf)        b.PersonaId#(lf)    FROM#(lf)        SmarterFinancial.dbo.BaseCompletaDiaria b#(lf))#(lf)SELECT #(lf)    a.*,#(lf)    b.tercerizado,#(lf)    b.nombre,#(lf)    b.documento,#(lf)    b.telefono,#(lf)    creditoid,#(lf)    b.ActividadLaboral, #(lf)    b.CuotasPagasDevengadas,#(lf)    b.PersonaId#(lf)FROM #(lf)    BasesExternas.DataBI.Foto_Asignaciones a#(lf)LEFT JOIN #(lf)    Base b#(lf)ON #(lf)    a.[&] = b.concat;"]),
+    #"Consultas combinadas1" = Table.NestedJoin(Origen, {"PersonaCuil"}, Acuerdos, {"Cui"}, "Acuerdos", JoinKind.LeftOuter),
+    #"Se expandió Acuerdos" = Table.ExpandTableColumn(#"Consultas combinadas1", "Acuerdos", {"Cui"}, {"Acuerdos.Cui"}),
+    #"Filas filtradas" = Table.SelectRows(#"Se expandió Acuerdos", each ([Acuerdos.Cui] = null)),
+    #"Columnas quitadas1" = Table.RemoveColumns(#"Filas filtradas",{"Acuerdos.Cui"}),
+    #"Duplicados quitados" = Table.Distinct(#"Columnas quitadas1", {"FechaFoto","&"}),
+    #"Columna duplicada" = Table.DuplicateColumn(#"Duplicados quitados", "&", "& - Copia"),
+    #"Dividir columna por delimitador" = Table.SplitColumn(#"Columna duplicada", "& - Copia", Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv), {"& - Copia.1", "& - Copia.2"}),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Dividir columna por delimitador",{{"& - Copia.1", type text}, {"& - Copia.2", Int64.Type}}),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"& - Copia.1", "Empresa"}, {"& - Copia.2", "Credito ID"}}),
+    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Credito ID", type text}}),
+    #"Filtered Rows" = Table.SelectRows(#"Tipo cambiado1", each ([PrimerCuotaImpagaId] <> null)),
+    #"Removed Duplicates" = Table.Distinct(#"Filtered Rows", {"FechaFoto","&"}),
+    #"Consultas combinadas" = Table.NestedJoin(#"Removed Duplicates", {"creditoid"}, plan, {"CreditoId"}, "plan", JoinKind.LeftOuter),
+    #"Se expandió plan" = Table.ExpandTableColumn(#"Consultas combinadas", "plan", {"Plan"}, {"Plan"}),
+    #"Personalizada agregada" = Table.AddColumn(#"Se expandió plan", "Personalizado", each if Text.Contains([Producto], "CONSUMO COMERCIO") and Text.Contains([Plan], "PV") then [Producto] else 
+if Text.Contains([Producto], "CONSUMO COMERCIO") and not Text.Contains([Plan], "PV") then "OTROS" else [Producto]),
+    #"Columnas reordenadas" = Table.ReorderColumns(#"Personalizada agregada",{"FechaFoto", "&", "PersonaCuil", "CreditoNumero", "Sucursal", "VectorMora", "VectorPago", "Producto", "Personalizado", "ImporteCuota", "UltimoPago", "PrimerVencimiento", "SaldoVencido", "Capital", "SituacionLaboral", "EstudioExterno", "FechaUltimoEnvio", "ResultadoUltimoEnvio", "FechaAsignacion", "CategoriaPersona", "Banco", "DiaCobro", "Cobranza", "PrimerCuotaImpagaId", "tercerizado", "nombre", "documento", "telefono", "creditoid", "Empresa", "Credito ID", "Plan"}),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas reordenadas",{"Producto"}),
+    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas",{{"Personalizado", "Producto"}})
+in
+    #"Columnas con nombre cambiado1"
+
+Cob_MesActual
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial"),
+    dbo_Foto_SubdiarioCobranzasMesActual = Origen{[Schema="dbo",Item="Foto_SubdiarioCobranzasMesActual"]}[Data],
+    #"Filas filtradas" = Table.SelectRows(dbo_Foto_SubdiarioCobranzasMesActual, each ([SucursalOrigen] <> "CASA CENTRAL" and [SucursalOrigen] <> "CASA CENTRAL - FINADI" and [SucursalOrigen] <> "ONLINE" and [SucursalOrigen] <> "ONLINE - FINADI")),
+    #"Columna duplicada" = Table.DuplicateColumn(#"Filas filtradas", "EmpresId", "EmpresId - Copia"),
+    #"Columnas reordenadas" = Table.ReorderColumns(#"Columna duplicada",{"EmpresId", "EmpresId - Copia", "Sucursal", "SucursalOrigen", "SucursalCobro", "PersonaCuil", "PersonaDocumento", "PersonaNombre", "CreditoNumero", "CreditoCanalVenta", "CreditoEstudio", "CreditoPrevisionado", "CreditoEstado", "Cuota", "CuotaVencimiento", "CuotaImporte", "PagoCapital", "PagoInteres", "PagoCargos", "PagoPunitorios", "PagoCargosCobranza", "PagoFecha", "PagoFechaAplicacion", "PagoCaja", "PagoOrigen", "PagoResponsable", "VectorAtraso", "DiaCobro", "VectorPrimeroMes", "FechaFactura", "Gestor"}),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas reordenadas",{{"EmpresId - Copia", type text}}),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","1","ARG$-",Replacer.ReplaceText,{"EmpresId - Copia"}),
+    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","2","FINADI-",Replacer.ReplaceText,{"EmpresId - Copia"}),
+    #"Columna duplicada1" = Table.DuplicateColumn(#"Valor reemplazado1", "EmpresId - Copia", "EmpresId - Copia - Copia"),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna duplicada1",{{"EmpresId - Copia", "Empresa"}}),
+    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"CreditoNumero", type text}}),
+    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado1", "&", each [Empresa] & [CreditoNumero])
+in
+    #"Personalizada agregada"
+
+plan
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT CreditoId, ""Plan"" FROM BaseTotal"]),
+    #"Duplicados quitados" = Table.Distinct(Origen)
+in
+    #"Duplicados quitados"
+
+Asig_MesAnterior
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="WITH Base AS (#(lf)    SELECT#(lf)        creditoid,#(lf)        CASE#(lf)            WHEN b.EmpresaId = 1 THEN 'ARG$-' + CAST(b.credito AS VARCHAR)#(lf)            ELSE 'FINADI-' + CAST(b.credito AS VARCHAR)#(lf)        END AS concat,#(lf)        b.tercerizado,#(lf)        b.nombre,#(lf)        b.documento,#(lf)        b.telefono,#(lf)        b.SituacionLaboralActividad ActividadLaboral,#(lf)        b.CuotasPagasDevengadas,#(lf)        b.PersonaId#(lf)    FROM SmarterFinancial.dbo.BaseCompletaDiaria b#(lf))#(lf)SELECT#(lf)    a.*,#(lf)    a.EstudioExterno as tercerizado,#(lf)    b.nombre,#(lf)    b.documento,#(lf)    b.telefono,#(lf)    b.creditoid,#(lf)    b.ActividadLaboral,#(lf)    b.CuotasPagasDevengadas,#(lf)    b.PersonaId,#(lf)    c.Cuota AS PrimeraCuotaImpaga,#(lf)    b.Tercerizado as TercerizadoActual#(lf)FROM BasesExternas.DataBI.Foto_Asignaciones_MesPasado a#(lf)LEFT JOIN Base b#(lf)    ON a.[&] = b.concat#(lf)LEFT JOIN SmarterFinancial.dbo.CreditosCuotas c#(lf)    ON a.PrimerCuotaImpagaId = c.Id"]),
+    #"Filas filtradas PrimerCuota" =
+        Table.SelectRows(
+            Origen,
+            each [PrimerCuotaImpagaId] <> null
+        ),
+    #"Duplicados quitados" =
+        Table.Distinct(
+            #"Filas filtradas PrimerCuota",
+            {"FechaFoto","&"}
+        ),
+
+    #"Columna duplicada" =
+        Table.DuplicateColumn(#"Duplicados quitados", "&", "& - Copia"),
+
+    #"Dividir columna por delimitador" =
+        Table.SplitColumn(
+            #"Columna duplicada",
+            "& - Copia",
+            Splitter.SplitTextByDelimiter("-", QuoteStyle.Csv),
+            {"& - Copia.1", "& - Copia.2"}
+        ),
+
+    #"Tipo cambiado" =
+        Table.TransformColumnTypes(
+            #"Dividir columna por delimitador",
+            {{"& - Copia.1", type text}, {"& - Copia.2", Int64.Type}}
+        ),
+
+    #"Columnas con nombre cambiado" =
+        Table.RenameColumns(
+            #"Tipo cambiado",
+            {{"& - Copia.1", "Empresa"}, {"& - Copia.2", "Credito ID"}}
+        ),
+
+    #"Tipo cambiado1" =
+        Table.TransformColumnTypes(
+            #"Columnas con nombre cambiado",
+            {{"Credito ID", type text}}
+        ),
+
+    #"Consultas combinadas" =
+        Table.NestedJoin(
+            #"Tipo cambiado1",
+            {"creditoid"},
+            plan,
+            {"CreditoId"},
+            "plan",
+            JoinKind.LeftOuter
+        ),
+
+    #"Se expandió plan" =
+        Table.ExpandTableColumn(
+            #"Consultas combinadas",
+            "plan",
+            {"Plan"},
+            {"Plan"}
+        ),
+
+    #"Personalizada agregada" =
+        Table.AddColumn(
+            #"Se expandió plan",
+            "Personalizado",
+            each
+                if Text.Contains([Producto], "CONSUMO COMERCIO")
+                    and Text.Contains([Plan], "PV")
+                then [Producto]
+                else if Text.Contains([Producto], "CONSUMO COMERCIO")
+                    and not Text.Contains([Plan], "PV")
+                then "OTROS"
+                else [Producto]
+        ),
+
+    #"Columnas quitadas" =
+        Table.RemoveColumns(#"Personalizada agregada", {"Producto"}),
+
+    #"Columnas con nombre cambiado1" =
+        Table.RenameColumns(
+            #"Columnas quitadas",
+            {{"Personalizado", "Producto"}}
+        ),
+
+    #"Valor reemplazado" =
+        Table.ReplaceValue(
+            #"Columnas con nombre cambiado1",
+            "ARG$",
+            "ARGEN",
+            Replacer.ReplaceText,
+            {"Empresa"}
+        ),
+
+    #"Tipo cambiado2" =
+        Table.TransformColumnTypes(
+            #"Valor reemplazado",
+            {{"PersonaCuil", type text}}
+        ),
+
+    #"Columnas combinadas" =
+        Table.CombineColumns(
+            Table.TransformColumnTypes(
+                #"Tipo cambiado2",
+                {{"PrimeraCuotaImpaga", type text}},
+                "es-AR"
+            ),
+            {"PersonaCuil", "Credito ID", "PrimeraCuotaImpaga"},
+            Combiner.CombineTextByDelimiter("", QuoteStyle.None),
+            "COMB_ID"
+        ),
+
+    #"Consultas combinadas1" =
+        Table.NestedJoin(
+            #"Columnas combinadas",
+            {"COMB_ID"},
+            CobranzaCierre,
+            {"COMB_ID"},
+            "CobranzaCierre",
+            JoinKind.LeftOuter
+        ),
+
+    #"Se expandió CobranzaCierre" =
+        Table.ExpandTableColumn(
+            #"Consultas combinadas1",
+            "CobranzaCierre",
+            {"Total Cobrado"},
+            {"Total Cobrado"}
+        ),
+    #"Filas filtradas" = Table.SelectRows(#"Se expandió CobranzaCierre", each ([TercerizadoActual] <> "FALLECIDO"))
+in
+    #"Filas filtradas"
+
+CobranzaCierre
+let
+    Origen = SharePoint.Files("https://argenpesos.sharepoint.com/sites/DataBI2/", [ApiVersion = 15]),
+    #"Filas filtradas" = Table.SelectRows(Origen, each ([Folder Path] = "https://argenpesos.sharepoint.com/sites/DataBI2/Documentos compartidos/General/Proyectos 2025/Cierre Cashflow/")),
+    #"Otras columnas quitadas" = Table.SelectColumns(#"Filas filtradas",{"Content", "Name"}),
+    #"Valor reemplazado1" = Table.ReplaceValue(#"Otras columnas quitadas",".xlsx","",Replacer.ReplaceText,{"Name"}),
+    #"Personalizada agregada" = Table.AddColumn(#"Valor reemplazado1", "Personalizado", each Excel.Workbook([Content])),
+    #"Otras columnas quitadas1" = Table.SelectColumns(#"Personalizada agregada",{"Personalizado", "Name"}),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Otras columnas quitadas1",{{"Name", "Empresa"}}),
+    #"Texto recortado" = Table.TransformColumns(#"Columnas con nombre cambiado",{{"Empresa", Text.Trim, type text}}),
+    #"Se expandió Personalizado" = Table.ExpandTableColumn(#"Texto recortado", "Personalizado", {"Data"}, {"Personalizado.Data"}),
+    #"Duplicados quitados1" = Table.Distinct(#"Se expandió Personalizado"),
+    #"Se expandió Personalizado.Data" = Table.ExpandTableColumn(#"Duplicados quitados1", "Personalizado.Data", {"Column1", "Column2", "Column3", "Column4", "Column5", "Column6", "Column7", "Column8", "Column9", "Column10", "Column11", "Column12", "Column13", "Column14", "Column15", "Column16", "Column17", "Column18", "Column19", "Column20", "Column21", "Column22", "Column23"}, {"Personalizado.Data.Column1", "Personalizado.Data.Column2", "Personalizado.Data.Column3", "Personalizado.Data.Column4", "Personalizado.Data.Column5", "Personalizado.Data.Column6", "Personalizado.Data.Column7", "Personalizado.Data.Column8", "Personalizado.Data.Column9", "Personalizado.Data.Column10", "Personalizado.Data.Column11", "Personalizado.Data.Column12", "Personalizado.Data.Column13", "Personalizado.Data.Column14", "Personalizado.Data.Column15", "Personalizado.Data.Column16", "Personalizado.Data.Column17", "Personalizado.Data.Column18", "Personalizado.Data.Column19", "Personalizado.Data.Column20", "Personalizado.Data.Column21", "Personalizado.Data.Column22", "Personalizado.Data.Column23"}),
+    #"Personalizada agregada1" = Table.AddColumn(#"Se expandió Personalizado.Data", "Personalizado.Data.Column24", each if [Personalizado.Data.Column23] = "Cuponizate" then "Empresa" else [Empresa]),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Personalizada agregada1",{"Empresa"}),
+    #"Encabezados promovidos" = Table.PromoteHeaders(#"Columnas quitadas", [PromoteAllScalars=true]),
+    #"Otras columnas quitadas2" = Table.SelectColumns(#"Encabezados promovidos",{"Empresa", "Credito", "Cuil", "Cuota", "Total Cuota"}),
+    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Otras columnas quitadas2",{{"Total Cuota", "Total Cobrado"}}),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas con nombre cambiado1",".",",",Replacer.ReplaceText,{"Total Cobrado"}),
+    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Valor reemplazado",{{"Credito", type text}, {"Cuil", type text}, {"Cuota", type text}}),
+    #"Columnas combinadas" = Table.CombineColumns(Table.TransformColumnTypes(#"Tipo cambiado1", {{"Credito", type text}, {"Cuota", type text}}, "es-AR"),{"Cuil", "Credito", "Cuota"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"COMB_ID"),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas combinadas",{{"Total Cobrado", Currency.Type}}),
+    #"Filas agrupadas" = Table.Group(#"Tipo cambiado", {"COMB_ID"}, {{"Total Cobrado", each List.Sum([Total Cobrado]), type nullable number}})
+in
+    #"Filas agrupadas"
+
+Acuerdos
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select distinct p.Cui #(lf)from SmarterFinancial.dbo.Acuerdos a#(lf)inner join SmarterFinancial.dbo.Personas p#(lf)on a.PersonaId = p.id#(lf)where FechaBaja is null and a.EstadoId not in (3, 4)"])
+in
+    Origen
+
+Botones
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,isnull(nc.[EsBotonDeArrepentimiento], 0) as EsBotonDeArrepentimiento#(lf)#(tab)  ,c.Numero as credito#(lf)  FROM [SmarterFinancial].[dbo].[NotasCredito] nc#(lf)  INNER JOIN SmarterFinancial.dbo.NotasCreditoAplicacion NCA on nc.id = NCA.NotaCreditoId#(lf)  INNER JOIN SmarterFinancial.dbo.CreditosCuotas CCU on NCA.CuotaId = CCU.id #(lf)  INNER JOIN SmarterFinancial.dbo.Creditos C on CCU.CreditoId = C.Id#(lf)  where isnull(nc.[EsBotonDeArrepentimiento], 0) = 1#(lf)  group by#(lf)  nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,nc.[EsBotonDeArrepentimiento]#(lf)#(tab)  ,c.Numero"])
+in
+    Origen

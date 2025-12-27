@@ -1,0 +1,3 @@
+El filtro que se aplica para tener los datos que nos interesan es 
+
+where personaId in (select distinct personaid from BasesExternas.ml.vw_filtro_ml vfm)

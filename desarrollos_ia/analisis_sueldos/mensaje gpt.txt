@@ -1,0 +1,38 @@
+RESUMEN DEL ANALISIS DE SUELDOS
+
+Conclusión principal
+La columna recomendada para trabajar es IngresoNeto. Presenta mayor cobertura y un comportamiento más consistente. IngresoConsiderado tiene entre 25% y 43% de valores en cero, por lo que no es confiable.
+
+Puntos clave del análisis
+
+1. Calidad de datos
+- IngresoNeto: 89–95% de datos válidos.
+- IngresoConsiderado: solo 57–74% válidos, con un porcentaje muy alto de ceros.
+
+La calidad empeora cuando se toma solo el último registro por persona, lo que sugiere problemas en los datos más recientes.
+
+2. Hallazgos por empleador
+- ANSES: IngresoNeto aceptable; IngresoConsiderado con 18–36% de ceros.
+- Fuerzas Armadas y Seguridad: IngresoConsiderado prácticamente inutilizable (57–80% ceros).
+- Tesorería Provincial: 83% de IngresoConsiderado en cero.
+- Sin Empleador Definido: IngresoNeto excelente; IngresoConsiderado muy deficiente.
+
+3. Outliers y errores
+Se detectaron valores imposibles o claramente erróneos, como:
+27.330.930.778 – 1.111.111.111 – 222.222.222, entre otros.
+Estos valores deben eliminarse del dataset.
+
+Recomendaciones
+
+Corto plazo
+- Utilizar IngresoNeto como variable principal.
+- Filtrar outliers mayores a $10.000.000.
+- Investigar las causas de los valores en cero en IngresoConsiderado.
+
+Mediano plazo
+- Revisar el proceso de carga de datos recientes.
+- Evaluar si el criterio de “último registro” es el adecuado.
+- Considerar utilizar el registro con mayor ingreso informado.
+
+Resumen final
+Los datos de sueldos presentan inconsistencias importantes, especialmente en IngresoConsiderado. IngresoNeto es más confiable, pero igual requiere limpieza. La calidad de datos baja en los registros más recientes, lo cual indica posibles fallas en el proceso de carga de información. Los outliers deben ser removidos para evitar distorsiones.

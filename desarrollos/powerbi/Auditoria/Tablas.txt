@@ -1,0 +1,35 @@
+Gestiones
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="SELECT#(lf)    P.Apellido + ', ' + P.Nombre AS Nombre,#(lf)    P.Documento,#(lf)    T.Descripcion AS Tarea,#(lf)    R.Descripcion AS Respuesta,#(lf)    G.Fecha,#(lf)    G.Responsable AS Responsable,#(lf)    G.Comentarios AS Comentarios,#(lf)    PDC.EMail AS Email,#(lf)    ISNULL(SU.Descripcion, '') AS SectorUsuario,#(lf)    TP.Descripcion AS TiposGestion#(lf)FROM [SmarterFinancial].dbo.GestionesMora G#(lf)    LEFT JOIN [SmarterFinancial].dbo.Personas P #(lf)        ON P.Id = G.PersonaId#(lf)    LEFT JOIN [SmarterFinancial].dbo.TareasGestion T #(lf)        ON T.Id = G.TareaId#(lf)    LEFT OUTER JOIN [SmarterFinancial].dbo.RespuestasGestion R #(lf)        ON R.Id = G.RespuestaId#(lf)    LEFT OUTER JOIN [SmarterFinancial].dbo.AsignacionesGestionMora A #(lf)        ON A.PersonaId = G.PersonaId#(lf)    LEFT OUTER JOIN [SmarterFinancial].dbo.RespuestasGestionDetalle RGD #(lf)        ON RGD.Id = G.RespuestaDetalleId#(lf)    LEFT JOIN [SmarterFinancial].dbo.PersonasDatosContacto PDC #(lf)        ON PDC.PersonaId = P.Id#(lf)    LEFT JOIN [SmarterFinancial].dbo.Usuarios U #(lf)        ON U.Login = G.Responsable#(lf)    LEFT OUTER JOIN [SmarterFinancial].dbo.TiposSectorUsuario SU #(lf)        ON U.SectorId = SU.Id#(lf)    LEFT JOIN [SmarterFinancial].dbo.TiposGestion TP #(lf)        ON T.TipoGestionId = TP.Id#(lf)WHERE#(lf)    G.Fecha >= DATEADD(YEAR, -1, DATEFROMPARTS(YEAR(GETDATE()), MONTH(GETDATE()), 1))#(lf)#(tab)AND su.Descripcion IN ('Avellaneda','Berazategui','Lanús','Online','Quilmes','San Fernando','San Justo','San Jose','Solano','Varela','Liniers','Lomas','San Miguel','Laferrere','Moreno','Dulce Hogar','La Gran Dulce','Merlo','San Martín','Lomas 2','Monte Grande','San Miguel 2','Varela 2')"]),
+    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(Origen,{{"Tarea", Text.Proper, type text}, {"Respuesta", Text.Proper, type text}}),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Poner En Mayúsculas Cada Palabra",{{"Fecha", type date}}),
+    #"Texto recortado" = Table.TransformColumns(#"Tipo cambiado",{{"Tarea", Text.Trim, type text}})
+in
+    #"Texto recortado"
+
+Ventas
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT *#(lf)FROM BasesExternas.DataBI.BaseTotal#(lf)WHERE case when [Fecha Liquidacion] is null then [Fecha Alta] else [Fecha Liquidacion] end >= cast('2025-01-01' as date)#(lf)and ( [Origen Operacion] in ('Sucursal', 'Sucursal Especial') or [Canal Venta] like '%ARGEN COMPRAS%' or [Canal Venta] like '%FINADI COMPRAS%')"]),
+    #"Consultas combinadas" = Table.NestedJoin(Origen, {"Credito"}, Botones, {"credito"}, "Botones", JoinKind.LeftOuter),
+    #"Se expandió Botones" = Table.ExpandTableColumn(#"Consultas combinadas", "Botones", {"credito"}, {"Botones.credito"}),
+    #"Filas filtradas" = Table.SelectRows(#"Se expandió Botones", each ([Botones.credito] = null)),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL","SAN MIGUEL 2",Replacer.ReplaceValue,{"Canal Sin Finadi"}),
+    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta", "Canal Sin Finadi"}),
+    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado4"," - ARGEN COMPRAS","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1"," - FINADI COMPRAS","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2"," --FINADI COMPRAS","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado5" = Table.ReplaceValue(#"Valor reemplazado3","ONLINE - QR WEB","ONLINE",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado6" = Table.ReplaceValue(#"Valor reemplazado5","ONLINE - PAGINA WEB","ONLINE",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado7" = Table.ReplaceValue(#"Valor reemplazado6","ARGEN","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado8" = Table.ReplaceValue(#"Valor reemplazado7","FINADI","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado9" = Table.ReplaceValue(#"Valor reemplazado8","-","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Valor reemplazado10" = Table.ReplaceValue(#"Valor reemplazado9","COMPRAS","",Replacer.ReplaceText,{"Canal Sin Finadi"}),
+    #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado10",{{"Canal Sin Finadi", Text.Trim, type text}})
+in
+    #"Texto recortado"
+
+Botones
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,isnull(nc.[EsBotonDeArrepentimiento], 0) as EsBotonDeArrepentimiento#(lf)#(tab)  ,c.Numero as credito#(lf)  FROM [SmarterFinancial].[dbo].[NotasCredito] nc#(lf)  INNER JOIN SmarterFinancial.dbo.NotasCreditoAplicacion NCA on nc.id = NCA.NotaCreditoId#(lf)  INNER JOIN SmarterFinancial.dbo.CreditosCuotas CCU on NCA.CuotaId = CCU.id #(lf)  INNER JOIN SmarterFinancial.dbo.Creditos C on CCU.CreditoId = C.Id#(lf)  where isnull(nc.[EsBotonDeArrepentimiento], 0) = 1#(lf)  group by#(lf)  nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,nc.[EsBotonDeArrepentimiento]#(lf)#(tab)  ,c.Numero"])
+in
+    Origen

@@ -1,0 +1,37 @@
+PENDIENTES - 27/12/2024
+========================
+
+GENERACION DE reporteinfo.md PARA POWER BI
+-------------------------------------------
+
+COMPLETADOS (21/21):
+1. Argencompras - Análisis de ventas ✓
+2. Auditoria ✓
+3. Cobranza primera cuota ✓
+4. Cobranzas - Eficiencia ✓
+5. Cobranzas - Estudios ✓
+6. Cuadros Ventas ✓
+7. Cuponizate ✓
+8. Cupos ✓
+9. Gestiones - Encuestas de Calidad ✓
+10. Informe Atencion al cliente Post Venta ✓
+11. Informe de Clientes ✓
+12. Informe de Ventas - Online ✓
+13. Marketing - Eficiencia de Campañas ✓
+14. Presupuesto de cobranzas ✓
+15. Producto - VM - v4 - TEST ROJO ✓
+16. Producto - VM - v4.0 AZUL ✓
+17. Proyectado Ventas ✓
+18. Tablero comer ✓
+19. Tablero sucursales ✓
+20. Ventas Canales ✓
+21. Ventas y Consultas - Canal Consumo ✓
+
+PENDIENTES (0/21):
+(Ninguno)
+
+CONTEXTO RECOPILADO (para usar en todos los reportes):
+------------------------------------------------------
+- Boton/Botones: Creditos con derecho a arrepentimiento (10 dias habiles para devolver)
+- Refis/Refinanciaciones/Acuerdo: Clientes morosos que refinanciaron su prestamo
+- Cuando se excluyen botones o refis es para no ensuciar el dato de venta

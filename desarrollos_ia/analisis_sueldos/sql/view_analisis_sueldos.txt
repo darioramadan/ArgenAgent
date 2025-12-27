@@ -1,0 +1,66 @@
+CREATE OR ALTER view ml.vw_analisis_sueldos_bna as 
+select 
+	-- =====================================
+	-- Identificación
+	-- =====================================
+	bcd.PersonaId,
+	-- =====================================
+	-- Contexto / Origen
+	-- =====================================
+	OrigenOperacion,
+	Sucursal,
+	CanalVenta,
+	Provincia,
+	bcd.FechaIngreso,
+	-- =====================================
+	-- Situación laboral y tipo de cliente
+	-- =====================================
+	SituacionLaboral					as SituacionLaboralActual,
+	SituacionLaboralCredito,
+	bcd.SituacionLaboralActividadCredito	as ActividadLaboral,
+	SituacionLaboralActividadCredito		as TipoClienteFoto,
+	bcd.EmpleadorCredito,
+	-- =====================================
+	-- Ingresos base
+	-- =====================================
+	ingresos							as IngresoNeto,
+	IngresoBase							as IngresoConsiderado,
+	-- =====================================
+	-- Bucketización
+	-- =====================================
+	case 
+		when ingresos < 100000 then '0 - 100k'
+		when ingresos < 200000 then '100k - 200k'
+		when ingresos < 300000 then '200k - 300k'
+		when ingresos < 400000 then '300k - 400k'
+		when ingresos < 500000 then '400k - 500k'
+		when ingresos < 600000 then '500k - 600k'
+		when ingresos < 700000 then '600k - 700k'
+		when ingresos < 800000 then '700k - 800k'
+		when ingresos < 900000 then '800k - 900k'
+		when ingresos < 1000000 then '900k - 1M'
+		when ingresos < 2000000 then '1M - 2M'
+		when ingresos < 3000000 then '2M - 3M'
+		when ingresos < 4000000 then '3M - 4M'
+		when ingresos < 5000000 then '4M - 5M'
+		else '>= 5M'
+	end as Bucket_IngresoNeto,
+	case 
+		when IngresoBase < 100000 then '0 - 100k'
+		when IngresoBase < 200000 then '100k - 200k'
+		when IngresoBase < 300000 then '200k - 300k'
+		when IngresoBase < 400000 then '300k - 400k'
+		when IngresoBase < 500000 then '400k - 500k'
+		when IngresoBase < 600000 then '500k - 600k'
+		when IngresoBase < 700000 then '600k - 700k'
+		when IngresoBase < 800000 then '700k - 800k'
+		when IngresoBase < 900000 then '800k - 900k'
+		when IngresoBase < 1000000 then '900k - 1M'
+		when IngresoBase < 2000000 then '1M - 2M'
+		when IngresoBase < 3000000 then '2M - 3M'
+		when IngresoBase < 4000000 then '3M - 4M'
+		when IngresoBase < 5000000 then '4M - 5M'
+		else '>= 5M'
+	end as Bucket_IngresoConsiderado
+from SmarterFinancial.dbo.BaseCompletaDiaria bcd
+where PersonaId in (select distinct personaid from BasesExternas.ML.vw_filtro_ml);

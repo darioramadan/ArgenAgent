@@ -1,0 +1,908 @@
+-- DROP SCHEMA ML;
+
+CREATE SCHEMA ML;
+-- BasesExternas.ML.Detalle_Siisa_Primera_Consulta definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.Detalle_Siisa_Primera_Consulta;
+
+CREATE TABLE BasesExternas.ML.Detalle_Siisa_Primera_Consulta (
+	PersonaId uniqueidentifier NOT NULL,
+	primera_consulta smalldatetime NOT NULL,
+	Ingreso_Considerado_Primero nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Primero nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.ML.Detalle_Siisa_Ultima_Consulta definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.Detalle_Siisa_Ultima_Consulta;
+
+CREATE TABLE BasesExternas.ML.Detalle_Siisa_Ultima_Consulta (
+	PersonaId uniqueidentifier NOT NULL,
+	ultima_consulta smalldatetime NOT NULL,
+	Ingreso_Considerado_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_score_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	RCI_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	es_cliente_ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cant_Sit_BCRA_mayor_a_2_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.ML.Detalle_Siisa_promedios definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.Detalle_Siisa_promedios;
+
+CREATE TABLE BasesExternas.ML.Detalle_Siisa_promedios (
+	PersonaId uniqueidentifier NOT NULL,
+	Ingreso_promedio float NULL,
+	cantidad_consultas_siisa int NULL,
+	siisa_maxBCRA_peor_Historico int NULL,
+	siisa_maxBCRA_mejor_Historico int NULL
+);
+
+
+-- BasesExternas.ML.RachasPagos definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.RachasPagos;
+
+CREATE TABLE BasesExternas.ML.RachasPagos (
+	PersonaId uniqueidentifier NOT NULL,
+	CuotasPagadasATiempo_Ult12M int NOT NULL,
+	RachaActual_AlDia int NOT NULL,
+	RachaMaxima_CuotasEnMora int NOT NULL,
+	RachaMaxima_MesesEnMora int NOT NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_BCRA_Features definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_BCRA_Features;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_BCRA_Features (
+	PersonaId varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cui float NULL,
+	DeudaTotalBCRA float NULL,
+	InteresBCRA float NULL,
+	DiasMoraBCRA bigint NULL,
+	TieneRefinanciacion bigint NULL,
+	FechaRefinanciacion varchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	EnJuicio bigint NULL,
+	SituacionBCRA bigint NULL,
+	TieneInfoBCRA bigint NULL,
+	FechaCreacion datetime NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_Creditos_Features definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_Creditos_Features;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_Creditos_Features (
+	PersonaId uniqueidentifier NOT NULL,
+	CantidadCreditosTotal int NOT NULL,
+	CantidadCreditosActivos int NOT NULL,
+	CantidadCreditosCancelados int NOT NULL,
+	PromedioCapitalSolicitado decimal(38,6) NOT NULL,
+	PromedioImporteCuota decimal(38,6) NOT NULL,
+	PromedioPlazo int NOT NULL,
+	MaxCapitalSolicitado decimal(38,2) NOT NULL,
+	MinCapitalSolicitado decimal(38,2) NOT NULL,
+	CapitalTotal_Historico decimal(38,2) NOT NULL,
+	CreditosCBU int NOT NULL,
+	CreditosTD int NOT NULL,
+	CreditosPV int NOT NULL,
+	Patron_Cobranzas varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	CapitalUltimoCredito decimal(38,2) NOT NULL,
+	TipoCobranza_Actual varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	TipoCobranza_PrimerCredito varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	OrigenOperacion_Actual varchar(20) COLLATE Modern_Spanish_CI_AS NULL,
+	Origen_Peor_VectorMora varchar(20) COLLATE Modern_Spanish_CI_AS NULL,
+	Origen_Mejor_VectorMora varchar(20) COLLATE Modern_Spanish_CI_AS NULL,
+	Producto_Actual nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Plan_Actual varchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Plan_PrimerCredito varchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Producto_Peor_VectorMora nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Producto_Mejor_VectorMora nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	TipoCobranza_Predominante varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	TuvoCreditoVoluntario int NOT NULL,
+	MigroACBU int NOT NULL,
+	CreditosMigradosACBU int NOT NULL,
+	VectorMoraActual int NOT NULL,
+	VectorPagoActual int NOT NULL,
+	CuotasImpagasActual int NOT NULL,
+	MaxVectorMoraHistorico varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	MaxVectorPagoHistorico varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Flag_Morosidad_12m int NOT NULL,
+	Flag_Morosidad_12m_1er_Cred int NOT NULL,
+	PromedioDPD float NOT NULL,
+	MesesConMora int NOT NULL,
+	MesesAlDia int NOT NULL,
+	CuotasPagadasATiempo_Ult12M int NOT NULL,
+	RachaActual_AlDia int NOT NULL,
+	RachaMaxima_CuotasEnMora int NOT NULL,
+	RachaMaxima_MesesEnMora int NOT NULL,
+	TotalCuotas int NOT NULL,
+	CuotasCanceladas int NOT NULL,
+	CuotasPagadasATiempo int NOT NULL,
+	TasaCuotasPagadas float NULL,
+	TotalCuotas_Ultimo int NOT NULL,
+	CuotasCanceladas_Ultimo int NOT NULL,
+	CuotasPagadasATiempo_Ultimo int NOT NULL,
+	TasaCuotasPagadas_Ultimo float NULL,
+	SaldoTotalActual decimal(38,2) NOT NULL,
+	SaldoVencidoActual decimal(38,2) NOT NULL,
+	TasaSaldoVencido float NULL,
+	FechaPrimerCredito smalldatetime NULL,
+	FechaUltimoCredito smalldatetime NULL,
+	FechaUltimoPago smalldatetime NULL,
+	DiasDesdeUltimoPago int NULL,
+	AntiguedadCliente int NULL,
+	CantidadPagosTotal int NOT NULL,
+	MontoTotalPagado decimal(38,2) NOT NULL,
+	FechaCreacion datetime NOT NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_Gestiones_Features definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_Gestiones_Features;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_Gestiones_Features (
+	PersonaId uniqueidentifier NULL,
+	CantidadGestionesTotal int NOT NULL,
+	CantidadGestionesUltimos6Meses int NOT NULL,
+	FechaUltimaGestion smalldatetime NULL,
+	DiasDesdeUltimaGestion int NULL,
+	TienePromesaActiva int NOT NULL,
+	FechaUltimaPromesa smalldatetime NULL,
+	ImporteUltimaPromesa decimal(18,2) NOT NULL,
+	CantidadPromesasTotal int NOT NULL,
+	MontoTotalPromesas decimal(38,2) NOT NULL,
+	CantidadContactosExitosos int NOT NULL,
+	CantidadContactosFallidos int NOT NULL,
+	TasaContactabilidad float NULL,
+	TasaCumplimientoPromesas float NULL,
+	FrecuenciaGestionMensual float NULL,
+	TieneHistorialGestion int NOT NULL,
+	FechaCreacion datetime NOT NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_Master definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_Master;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_Master (
+	PersonaId uniqueidentifier NOT NULL,
+	Edad int NULL,
+	Sexo nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstadoCivil nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Provincia nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	ActividadLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Empleador nvarchar(200) COLLATE Modern_Spanish_CI_AS NULL,
+	IngresoNeto decimal(38,6) NOT NULL,
+	TieneEmpleador int NOT NULL,
+	TieneCBU int NOT NULL,
+	CantidadCuentas int NOT NULL,
+	HistorialRechazos int NOT NULL,
+	AntiguedadDias int NULL,
+	CantidadCreditosTotal int NOT NULL,
+	CantidadCreditosActivos int NOT NULL,
+	CantidadCreditosCancelados int NOT NULL,
+	PromedioCapitalSolicitado decimal(38,6) NOT NULL,
+	CapitalTotal_Historico decimal(38,2) NOT NULL,
+	CapitalUltimoCredito decimal(38,2) NOT NULL,
+	PromedioImporteCuota decimal(38,6) NOT NULL,
+	PromedioPlazo int NOT NULL,
+	VectorMoraActual int NOT NULL,
+	VectorPagoActual int NOT NULL,
+	MaxVectorMoraHistorico varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	MaxVectorPagoHistorico varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	PromedioDPD float NOT NULL,
+	Flag_Morosidad_12m int NOT NULL,
+	Flag_Morosidad_12m_1er_Cred int NOT NULL,
+	CuotasImpagasActual int NOT NULL,
+	SaldoTotalActual decimal(38,2) NOT NULL,
+	SaldoVencidoActual decimal(38,2) NOT NULL,
+	TasaSaldoVencido float NOT NULL,
+	TipoCobranza_Actual varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	TipoCobranza_Predominante varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	TuvoCreditoVoluntario int NOT NULL,
+	MigroACBU int NOT NULL,
+	CreditosMigradosACBU int NOT NULL,
+	CuotasPagadasATiempo_Ult12M int NOT NULL,
+	RachaActual_AlDia int NOT NULL,
+	RachaMaxima_CuotasEnMora int NOT NULL,
+	RachaMaxima_MesesEnMora int NOT NULL,
+	OrigenOperacion_Actual varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Origen_Peor_VectorMora varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Origen_Mejor_VectorMora varchar(20) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Producto_Actual nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Producto_Peor_VectorMora nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	Producto_Mejor_VectorMora nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	TotalCuotas int NULL,
+	CuotasCanceladas int NULL,
+	CuotasPagadasATiempo int NULL,
+	TasaCuotasPagadas float NULL,
+	TotalCuotas_Ultimo int NULL,
+	CuotasCanceladas_Ultimo int NULL,
+	CuotasPagadasATiempo_Ultimo int NULL,
+	TasaCuotasPagadas_Ultimo float NULL,
+	Plan_Actual varchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Plan_PrimerCredito varchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	TipoCobranza_PrimerCredito varchar(3) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CreditosCBU int NULL,
+	CreditosTD int NULL,
+	CreditosPV int NULL,
+	Patron_Cobranzas varchar(8) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FechaPrimerCredito smalldatetime NULL,
+	FechaUltimoCredito smalldatetime NULL,
+	FechaUltimoPago smalldatetime NULL,
+	DiasDesdeUltimoPago int NOT NULL,
+	AntiguedadCliente int NOT NULL,
+	CantidadGestionesTotal int NOT NULL,
+	CantidadGestionesUltimos6Meses int NOT NULL,
+	TienePromesaActiva int NOT NULL,
+	FechaUltimaPromesa smalldatetime NULL,
+	ImporteUltimaPromesa decimal(18,2) NOT NULL,
+	TasaCumplimientoPromesas float NOT NULL,
+	TasaContactabilidad float NOT NULL,
+	TieneHistorialGestion int NOT NULL,
+	FechaCreacion datetime NOT NULL,
+	Ingreso_Considerado_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_score_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	RCI_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cant_Sit_BCRA_mayor_a_2_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Primero nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	primera_consulta_siisa smalldatetime NULL,
+	ultima_consulta_siisa smalldatetime NULL,
+	ingreso_promedio float NULL,
+	cantidad_consultas_siisa int NULL,
+	siisa_maxBCRA_mejor_Historico int NULL,
+	siisa_maxBCRA_peor_Historico int NULL,
+	es_cliente_ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_Personas_Features definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_Personas_Features;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_Personas_Features (
+	PersonaId uniqueidentifier NOT NULL,
+	Edad int NULL,
+	Sexo nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	EstadoCivil nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	SituacionLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	ActividadLaboral nvarchar(100) COLLATE Modern_Spanish_CI_AS NULL,
+	Empleador nvarchar(200) COLLATE Modern_Spanish_CI_AS NULL,
+	IngresoNeto decimal(38,6) NOT NULL,
+	IngresoLiquido decimal(38,6) NOT NULL,
+	TieneEmpleador int NOT NULL,
+	Provincia nvarchar(100) COLLATE Modern_Spanish_CI_AS NOT NULL,
+	TieneLocalidad int NOT NULL,
+	TieneCBU int NOT NULL,
+	CantidadCuentas int NOT NULL,
+	HistorialRechazos int NOT NULL,
+	CantidadImpactos int NOT NULL,
+	TasaRechazo float NULL,
+	TieneMail int NOT NULL,
+	TieneCelular int NOT NULL,
+	FechaAltaPersona smalldatetime NOT NULL,
+	AntiguedadDias int NULL,
+	FechaCreacion datetime NOT NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_Resultados definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_Resultados;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_Resultados (
+	PersonaId uniqueidentifier NOT NULL,
+	ClusterAsignado int NOT NULL,
+	DistanciaAlCentroide decimal(10,4) NULL,
+	SilhouetteScore decimal(5,4) NULL,
+	ModeloVersion varchar(20) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	AlgoritmoUsado varchar(50) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	NumeroClustersTotales int NULL,
+	FechaEjecucion datetime DEFAULT getdate() NULL,
+	PerfilCluster varchar(100) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	DescripcionCluster varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	CONSTRAINT PK__STG_Clus__7C34D3034C702271 PRIMARY KEY (PersonaId)
+);
+
+
+-- BasesExternas.ML.STG_Clustering_SIISA_Features definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_SIISA_Features;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_SIISA_Features (
+	PersonaId uniqueidentifier NOT NULL,
+	Ingreso_Considerado_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_score_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	RCI_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	Cant_Sit_BCRA_mayor_a_2_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Primero nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	variacion_maxBCRA int NULL,
+	ultima_consulta smalldatetime NULL,
+	es_cliente_ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	primera_consulta smalldatetime NULL,
+	Ingreso_promedio float NULL,
+	cantidad_consultas_siisa int NULL,
+	siisa_maxBCRA_mejor_Historico int NULL,
+	siisa_maxBCRA_peor_Historico int NULL
+);
+
+
+-- BasesExternas.ML.STG_Clustering_SIISA_Features_BKP definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.STG_Clustering_SIISA_Features_BKP;
+
+CREATE TABLE BasesExternas.ML.STG_Clustering_SIISA_Features_BKP (
+	PersonaId uniqueidentifier NOT NULL,
+	Ingreso_Considerado_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_score_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	RCI_Ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	siisa_maxBCRA_Primero nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	variacion_maxBCRA int NULL,
+	ultima_consulta smalldatetime NULL,
+	es_cliente_ultimo nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	primera_consulta smalldatetime NULL,
+	Ingreso_promedio float NULL,
+	cantidad_consultas_siisa int NULL,
+	siisa_maxBCRA_mejor_Historico int NULL,
+	siisa_maxBCRA_peor_Historico int NULL
+);
+
+
+-- BasesExternas.ML.SituacionesInicioMes_Historico definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.SituacionesInicioMes_Historico;
+
+CREATE TABLE BasesExternas.ML.SituacionesInicioMes_Historico (
+	CreditoId varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	PersonaId varchar(500) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	VectorMora varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	VectorPago varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FuenteTabla varchar(200) COLLATE SQL_Latin1_General_CP1_CI_AS NULL,
+	FechaCarga datetime NULL,
+	FechaLiquidacion datetime NULL,
+	FechaFoto datetime NULL
+);
+
+
+-- BasesExternas.ML.consultas_siisa_interes definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.consultas_siisa_interes;
+
+CREATE TABLE BasesExternas.ML.consultas_siisa_interes (
+	id_consulta uniqueidentifier NOT NULL,
+	fecha_consulta smalldatetime NOT NULL,
+	PersonaId uniqueidentifier NOT NULL
+);
+
+
+-- BasesExternas.ML.consultas_siisa_interes_primera_consulta definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.consultas_siisa_interes_primera_consulta;
+
+CREATE TABLE BasesExternas.ML.consultas_siisa_interes_primera_consulta (
+	id_consulta uniqueidentifier NOT NULL,
+	fecha_consulta smalldatetime NOT NULL,
+	PersonaId uniqueidentifier NOT NULL
+);
+
+
+-- BasesExternas.ML.consultas_siisa_interes_ultima_consulta definition
+
+-- Drop table
+
+-- DROP TABLE BasesExternas.ML.consultas_siisa_interes_ultima_consulta;
+
+CREATE TABLE BasesExternas.ML.consultas_siisa_interes_ultima_consulta (
+	id_consulta uniqueidentifier NOT NULL,
+	fecha_consulta smalldatetime NOT NULL,
+	PersonaId uniqueidentifier NOT NULL
+);
+
+
+-- ML.CreditosHistoricos source
+
+CREATE OR ALTER view ML.CreditosHistoricos as
+SELECT
+    *,
+    DATEDIFF(MONTH, FechaLiquidacion, FechaFoto) AS MesesVida,
+    CASE 
+        WHEN DATEDIFF(MONTH, FechaLiquidacion, FechaFoto) BETWEEN 1 AND 12
+             AND VectorMora > 2
+            THEN 1 
+        ELSE 0
+    END AS Flag_Morosidad_12m
+FROM BasesExternas.ML.SituacionesInicioMes_Historico;
+
+
+-- ML.Detalle_SIISA source
+
+CREATE OR ALTER view ML.Detalle_SIISA as 
+WITH datosXML AS (
+    SELECT
+        C.ID,
+        C.Fecha,
+        C.Resultado,
+        C.Estado,
+        V.xmlVar.value('key[1]', 'NVARCHAR(MAX)') AS Clave,
+        V.xmlVar.value('value[1]', 'NVARCHAR(MAX)') AS Valor
+    FROM
+        [SmarterFinancial].[dbo].[ConsultasMotorSiisa] AS C
+        CROSS APPLY C.RespuestaMotor.nodes('/PolicyExecutionRequest/variable') AS V(xmlVar)
+),
+datos_pivoteados AS (
+    SELECT
+        ID,
+        Fecha,
+        Resultado,
+        Estado,
+        -- =====================================================
+        -- VARIABLES BASE (sin prefijo pol_)
+        -- =====================================================
+        MAX(CASE WHEN Clave = 'executedPolicy' THEN Valor END) AS executedPolicy,
+        MAX(CASE WHEN Clave = 'Ingreso_considerado' THEN Valor END) AS Ingreso_considerado,
+        MAX(CASE WHEN Clave = 'ingresoNeto' THEN Valor END) AS ingresoNeto,
+        MAX(CASE WHEN Clave = 'ingresoLiquido' THEN Valor END) AS ingresoLiquido,
+        MAX(CASE WHEN Clave = 'EndeudamientoActual_SIISA' THEN Valor END) AS EndeudamientoActual_SIISA,
+        MAX(CASE WHEN Clave = 'EndeudamientoActual' THEN Valor END) AS EndeudamientoActual,
+        MAX(CASE WHEN Clave = 'CantidadSueldoTomado_SIISA' THEN Valor END) AS CantidadSueldoTomado_SIISA,
+        MAX(CASE WHEN Clave = 'RCI' THEN Valor END) AS RCI,
+        MAX(CASE WHEN Clave = 'cant_sueldos' THEN Valor END) AS cant_sueldos,
+        MAX(CASE WHEN Clave = 'bancoconvenio' THEN Valor END) AS bancoconvenio,
+        MAX(CASE WHEN Clave = 'nroBanco' THEN Valor END) AS nroBanco,
+        MAX(CASE WHEN Clave = 'Monto_Max' THEN Valor END) AS Monto_Max,
+        MAX(CASE WHEN Clave = 'siisa_maxBCRA' THEN Valor END) AS siisa_maxBCRA,
+        MAX(CASE WHEN Clave = 'siisa_maxBCRA6m' THEN Valor END) AS siisa_maxBCRA6m,
+        MAX(CASE WHEN Clave = 'siisa_maxBCRA12m' THEN Valor END) AS siisa_maxBCRA12m,
+        MAX(CASE WHEN Clave = 'siisa_maxBCRA24m' THEN Valor END) AS siisa_maxBCRA24m,
+        MAX(CASE WHEN Clave = 'Posee_sit1' THEN Valor END) AS Posee_sit1,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt1Sit' THEN Valor END) AS siisa_bcraEnt1Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt2Sit' THEN Valor END) AS siisa_bcraEnt2Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt3Sit' THEN Valor END) AS siisa_bcraEnt3Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt4Sit' THEN Valor END) AS siisa_bcraEnt4Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt5Sit' THEN Valor END) AS siisa_bcraEnt5Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt6Sit' THEN Valor END) AS siisa_bcraEnt6Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt7Sit' THEN Valor END) AS siisa_bcraEnt7Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt8Sit' THEN Valor END) AS siisa_bcraEnt8Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt9Sit' THEN Valor END) AS siisa_bcraEnt9Sit,
+        MAX(CASE WHEN Clave = 'siisa_bcraEnt10Sit' THEN Valor END) AS siisa_bcraEnt10Sit,
+        MAX(CASE WHEN Clave = 'Cant_Sit_BCRA_mayor_a_2' THEN Valor END) AS Cant_Sit_BCRA_mayor_a_2,
+        MAX(CASE WHEN Clave = 'siisa_cant1s' THEN Valor END) AS siisa_cant1s,
+        MAX(CASE WHEN Clave = 'siisa_cant2s' THEN Valor END) AS siisa_cant2s,
+        MAX(CASE WHEN Clave = 'siisa_cant3s' THEN Valor END) AS siisa_cant3s,
+        MAX(CASE WHEN Clave = 'siisa_cant4s' THEN Valor END) AS siisa_cant4s,
+        MAX(CASE WHEN Clave = 'siisa_cant5s' THEN Valor END) AS siisa_cant5s,
+        MAX(CASE WHEN Clave = 'siisa_cant6s' THEN Valor END) AS siisa_cant6s,
+        MAX(CASE WHEN Clave = 'siisa_monto1s' THEN Valor END) AS siisa_monto1s,
+        MAX(CASE WHEN Clave = 'siisa_monto2s' THEN Valor END) AS siisa_monto2s,
+        MAX(CASE WHEN Clave = 'siisa_monto3s' THEN Valor END) AS siisa_monto3s,
+        MAX(CASE WHEN Clave = 'siisa_monto4s' THEN Valor END) AS siisa_monto4s,
+        MAX(CASE WHEN Clave = 'siisa_monto5s' THEN Valor END) AS siisa_monto5s,
+        MAX(CASE WHEN Clave = 'siisa_monto6s' THEN Valor END) AS siisa_monto6s,
+        MAX(CASE WHEN Clave = 'siisa_score' THEN Valor END) AS siisa_score,
+        MAX(CASE WHEN Clave = 'siisa_scorePoblacion' THEN Valor END) AS siisa_scorePoblacion,
+        MAX(CASE WHEN Clave = 'siisa_autonomo' THEN Valor END) AS siisa_autonomo,
+        MAX(CASE WHEN Clave = 'siisa_jubilado' THEN Valor END) AS siisa_jubilado,
+        MAX(CASE WHEN Clave = 'siisa_monotributo' THEN Valor END) AS siisa_monotributo,
+        MAX(CASE WHEN Clave = 'siisa_monotributoCategoria' THEN Valor END) AS siisa_monotributoCategoria,
+        MAX(CASE WHEN Clave = 'siisa_relDep' THEN Valor END) AS siisa_relDep,
+        MAX(CASE WHEN Clave = 'siisa_relDepMeses' THEN Valor END) AS siisa_relDepMeses,
+        MAX(CASE WHEN Clave = 'siisa_relDepCuit' THEN Valor END) AS siisa_relDepCuit,
+        MAX(CASE WHEN Clave = 'siisa_sectorLaboral' THEN Valor END) AS siisa_sectorLaboral,
+        MAX(CASE WHEN Clave = 'siisa_subsectorLaboral' THEN Valor END) AS siisa_subsectorLaboral,
+        MAX(CASE WHEN Clave = 'sit_laboral' THEN Valor END) AS sit_laboral,
+        MAX(CASE WHEN Clave = 'beneficio_ok' THEN Valor END) AS beneficio_ok,
+        MAX(CASE WHEN Clave = 'poseeBeneficio' THEN Valor END) AS poseeBeneficio,
+        MAX(CASE WHEN Clave = 'previsionado' THEN Valor END) AS previsionado,
+        MAX(CASE WHEN Clave = 'enListaNegra' THEN Valor END) AS enListaNegra,
+        MAX(CASE WHEN Clave = 'enEstudio' THEN Valor END) AS enEstudio,
+        MAX(CASE WHEN Clave = 'cliente' THEN VALOR END) as cliente,
+        -- =====================================================
+        -- VARIABLES CON 1 PREFIJO (pol_)
+        -- =====================================================
+        MAX(CASE WHEN Clave = 'pol_executedPolicy' THEN Valor END) AS pol_executedPolicy,
+        MAX(CASE WHEN Clave = 'pol_Ingreso_considerado' THEN Valor END) AS pol_Ingreso_considerado,
+        MAX(CASE WHEN Clave = 'pol_ingresoNeto' THEN Valor END) AS pol_ingresoNeto,
+        MAX(CASE WHEN Clave = 'pol_ingresoLiquido' THEN Valor END) AS pol_ingresoLiquido,
+        MAX(CASE WHEN Clave = 'pol_EndeudamientoActual_SIISA' THEN Valor END) AS pol_EndeudamientoActual_SIISA,
+        MAX(CASE WHEN Clave = 'pol_EndeudamientoActual' THEN Valor END) AS pol_EndeudamientoActual,
+        MAX(CASE WHEN Clave = 'pol_CantidadSueldoTomado_SIISA' THEN Valor END) AS pol_CantidadSueldoTomado_SIISA,
+        MAX(CASE WHEN Clave = 'pol_RCI' THEN Valor END) AS pol_RCI,
+        MAX(CASE WHEN Clave = 'pol_cant_sueldos' THEN Valor END) AS pol_cant_sueldos,
+        MAX(CASE WHEN Clave = 'pol_bancoconvenio' THEN Valor END) AS pol_bancoconvenio,
+        MAX(CASE WHEN Clave = 'pol_nroBanco' THEN Valor END) AS pol_nroBanco,
+        MAX(CASE WHEN Clave = 'pol_Monto_Max' THEN Valor END) AS pol_Monto_Max,
+        MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA' THEN Valor END) AS pol_siisa_maxBCRA,
+        MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA6m' THEN Valor END) AS pol_siisa_maxBCRA6m,
+        MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA12m' THEN Valor END) AS pol_siisa_maxBCRA12m,
+        MAX(CASE WHEN Clave = 'pol_siisa_maxBCRA24m' THEN Valor END) AS pol_siisa_maxBCRA24m,
+        MAX(CASE WHEN Clave = 'pol_Posee_sit1' THEN Valor END) AS pol_Posee_sit1,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt1Sit' THEN Valor END) AS pol_siisa_bcraEnt1Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt2Sit' THEN Valor END) AS pol_siisa_bcraEnt2Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt3Sit' THEN Valor END) AS pol_siisa_bcraEnt3Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt4Sit' THEN Valor END) AS pol_siisa_bcraEnt4Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt5Sit' THEN Valor END) AS pol_siisa_bcraEnt5Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt6Sit' THEN Valor END) AS pol_siisa_bcraEnt6Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt7Sit' THEN Valor END) AS pol_siisa_bcraEnt7Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt8Sit' THEN Valor END) AS pol_siisa_bcraEnt8Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt9Sit' THEN Valor END) AS pol_siisa_bcraEnt9Sit,
+        MAX(CASE WHEN Clave = 'pol_siisa_bcraEnt10Sit' THEN Valor END) AS pol_siisa_bcraEnt10Sit,
+        MAX(CASE WHEN Clave = 'pol_Cant_Sit_BCRA_mayor_a_2' THEN Valor END) AS pol_Cant_Sit_BCRA_mayor_a_2,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant1s' THEN Valor END) AS pol_siisa_cant1s,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant2s' THEN Valor END) AS pol_siisa_cant2s,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant3s' THEN Valor END) AS pol_siisa_cant3s,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant4s' THEN Valor END) AS pol_siisa_cant4s,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant5s' THEN Valor END) AS pol_siisa_cant5s,
+        MAX(CASE WHEN Clave = 'pol_siisa_cant6s' THEN Valor END) AS pol_siisa_cant6s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto1s' THEN Valor END) AS pol_siisa_monto1s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto2s' THEN Valor END) AS pol_siisa_monto2s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto3s' THEN Valor END) AS pol_siisa_monto3s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto4s' THEN Valor END) AS pol_siisa_monto4s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto5s' THEN Valor END) AS pol_siisa_monto5s,
+        MAX(CASE WHEN Clave = 'pol_siisa_monto6s' THEN Valor END) AS pol_siisa_monto6s,
+        MAX(CASE WHEN Clave = 'pol_siisa_score' THEN Valor END) AS pol_siisa_score,
+        MAX(CASE WHEN Clave = 'pol_siisa_scorePoblacion' THEN Valor END) AS pol_siisa_scorePoblacion,
+        MAX(CASE WHEN Clave = 'pol_siisa_autonomo' THEN Valor END) AS pol_siisa_autonomo,
+        MAX(CASE WHEN Clave = 'pol_siisa_jubilado' THEN Valor END) AS pol_siisa_jubilado,
+        MAX(CASE WHEN Clave = 'pol_siisa_monotributo' THEN Valor END) AS pol_siisa_monotributo,
+        MAX(CASE WHEN Clave = 'pol_siisa_monotributoCategoria' THEN Valor END) AS pol_siisa_monotributoCategoria,
+        MAX(CASE WHEN Clave = 'pol_siisa_relDep' THEN Valor END) AS pol_siisa_relDep,
+        MAX(CASE WHEN Clave = 'pol_siisa_relDepMeses' THEN Valor END) AS pol_siisa_relDepMeses,
+        MAX(CASE WHEN Clave = 'pol_siisa_relDepCuit' THEN Valor END) AS pol_siisa_relDepCuit,
+        MAX(CASE WHEN Clave = 'pol_siisa_sectorLaboral' THEN Valor END) AS pol_siisa_sectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_siisa_subsectorLaboral' THEN Valor END) AS pol_siisa_subsectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_sit_laboral' THEN Valor END) AS pol_sit_laboral,
+        MAX(CASE WHEN Clave = 'pol_beneficio_ok' THEN Valor END) AS pol_beneficio_ok,
+        MAX(CASE WHEN Clave = 'pol_poseeBeneficio' THEN Valor END) AS pol_poseeBeneficio,
+        MAX(CASE WHEN Clave = 'pol_previsionado' THEN Valor END) AS pol_previsionado,
+        MAX(CASE WHEN Clave = 'pol_enListaNegra' THEN Valor END) AS pol_enListaNegra,
+        MAX(CASE WHEN Clave = 'pol_enEstudio' THEN Valor END) AS pol_enEstudio,
+        MAX(CASE WHEN Clave = 'pol_cliente' THEN VALOR END) as pol_cliente,
+        -- =====================================================
+        -- VARIABLES CON 2 PREFIJOS (pol_pol_)
+        -- =====================================================
+        MAX(CASE WHEN Clave = 'pol_pol_executedPolicy' THEN Valor END) AS pol_pol_executedPolicy,
+        MAX(CASE WHEN Clave = 'pol_pol_Ingreso_considerado' THEN Valor END) AS pol_pol_Ingreso_considerado,
+        MAX(CASE WHEN Clave = 'pol_pol_ingresoNeto' THEN Valor END) AS pol_pol_ingresoNeto,
+        MAX(CASE WHEN Clave = 'pol_pol_ingresoLiquido' THEN Valor END) AS pol_pol_ingresoLiquido,
+        MAX(CASE WHEN Clave = 'pol_pol_EndeudamientoActual_SIISA' THEN Valor END) AS pol_pol_EndeudamientoActual_SIISA,
+        MAX(CASE WHEN Clave = 'pol_pol_EndeudamientoActual' THEN Valor END) AS pol_pol_EndeudamientoActual,
+        MAX(CASE WHEN Clave = 'pol_pol_CantidadSueldoTomado_SIISA' THEN Valor END) AS pol_pol_CantidadSueldoTomado_SIISA,
+        MAX(CASE WHEN Clave = 'pol_pol_RCI' THEN Valor END) AS pol_pol_RCI,
+        MAX(CASE WHEN Clave = 'pol_pol_cant_sueldos' THEN Valor END) AS pol_pol_cant_sueldos,
+        MAX(CASE WHEN Clave = 'pol_pol_bancoconvenio' THEN Valor END) AS pol_pol_bancoconvenio,
+        MAX(CASE WHEN Clave = 'pol_pol_nroBanco' THEN Valor END) AS pol_pol_nroBanco,
+        MAX(CASE WHEN Clave = 'pol_pol_Monto_Max' THEN Valor END) AS pol_pol_Monto_Max,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_maxBCRA' THEN Valor END) AS pol_pol_siisa_maxBCRA,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_maxBCRA6m' THEN Valor END) AS pol_pol_siisa_maxBCRA6m,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_maxBCRA12m' THEN Valor END) AS pol_pol_siisa_maxBCRA12m,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_maxBCRA24m' THEN Valor END) AS pol_pol_siisa_maxBCRA24m,
+        MAX(CASE WHEN Clave = 'pol_pol_Posee_sit1' THEN Valor END) AS pol_pol_Posee_sit1,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt1Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt1Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt2Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt2Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt3Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt3Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt4Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt4Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt5Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt5Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt6Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt6Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt7Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt7Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt8Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt8Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt9Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt9Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_bcraEnt10Sit' THEN Valor END) AS pol_pol_siisa_bcraEnt10Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_Cant_Sit_BCRA_mayor_a_2' THEN Valor END) AS pol_pol_Cant_Sit_BCRA_mayor_a_2,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant1s' THEN Valor END) AS pol_pol_siisa_cant1s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant2s' THEN Valor END) AS pol_pol_siisa_cant2s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant3s' THEN Valor END) AS pol_pol_siisa_cant3s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant4s' THEN Valor END) AS pol_pol_siisa_cant4s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant5s' THEN Valor END) AS pol_pol_siisa_cant5s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_cant6s' THEN Valor END) AS pol_pol_siisa_cant6s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto1s' THEN Valor END) AS pol_pol_siisa_monto1s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto2s' THEN Valor END) AS pol_pol_siisa_monto2s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto3s' THEN Valor END) AS pol_pol_siisa_monto3s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto4s' THEN Valor END) AS pol_pol_siisa_monto4s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto5s' THEN Valor END) AS pol_pol_siisa_monto5s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monto6s' THEN Valor END) AS pol_pol_siisa_monto6s,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_score' THEN Valor END) AS pol_pol_siisa_score,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_scorePoblacion' THEN Valor END) AS pol_pol_siisa_scorePoblacion,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_autonomo' THEN Valor END) AS pol_pol_siisa_autonomo,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_jubilado' THEN Valor END) AS pol_pol_siisa_jubilado,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monotributo' THEN Valor END) AS pol_pol_siisa_monotributo,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_monotributoCategoria' THEN Valor END) AS pol_pol_siisa_monotributoCategoria,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_relDep' THEN Valor END) AS pol_pol_siisa_relDep,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_relDepMeses' THEN Valor END) AS pol_pol_siisa_relDepMeses,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_relDepCuit' THEN Valor END) AS pol_pol_siisa_relDepCuit,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_sectorLaboral' THEN Valor END) AS pol_pol_siisa_sectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_pol_siisa_subsectorLaboral' THEN Valor END) AS pol_pol_siisa_subsectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_pol_sit_laboral' THEN Valor END) AS pol_pol_sit_laboral,
+        MAX(CASE WHEN Clave = 'pol_pol_beneficio_ok' THEN Valor END) AS pol_pol_beneficio_ok,
+        MAX(CASE WHEN Clave = 'pol_pol_poseeBeneficio' THEN Valor END) AS pol_pol_poseeBeneficio,
+        MAX(CASE WHEN Clave = 'pol_pol_previsionado' THEN Valor END) AS pol_pol_previsionado,
+        MAX(CASE WHEN Clave = 'pol_pol_enListaNegra' THEN Valor END) AS pol_pol_enListaNegra,
+        MAX(CASE WHEN Clave = 'pol_pol_enEstudio' THEN Valor END) AS pol_pol_enEstudio,
+        MAX(CASE WHEN Clave = 'pol_pol_cliente' THEN VALOR END) as pol_pol_cliente,
+        -- =====================================================
+        -- VARIABLES CON 3 PREFIJOS (pol_pol_pol_)
+        -- =====================================================
+        MAX(CASE WHEN Clave = 'pol_pol_pol_executedPolicy' THEN Valor END) AS pol_pol_pol_executedPolicy,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_Ingreso_considerado' THEN Valor END) AS pol_pol_pol_Ingreso_considerado,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_ingresoNeto' THEN Valor END) AS pol_pol_pol_ingresoNeto,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_ingresoLiquido' THEN Valor END) AS pol_pol_pol_ingresoLiquido,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_EndeudamientoActual_SIISA' THEN Valor END) AS pol_pol_pol_EndeudamientoActual_SIISA,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_EndeudamientoActual' THEN Valor END) AS pol_pol_pol_EndeudamientoActual,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_CantidadSueldoTomado_SIISA' THEN Valor END) AS pol_pol_pol_CantidadSueldoTomado_SIISA,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_RCI' THEN Valor END) AS pol_pol_pol_RCI,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_cant_sueldos' THEN Valor END) AS pol_pol_pol_cant_sueldos,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_bancoconvenio' THEN Valor END) AS pol_pol_pol_bancoconvenio,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_nroBanco' THEN Valor END) AS pol_pol_pol_nroBanco,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_Monto_Max' THEN Valor END) AS pol_pol_pol_Monto_Max,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_maxBCRA' THEN Valor END) AS pol_pol_pol_siisa_maxBCRA,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_maxBCRA6m' THEN Valor END) AS pol_pol_pol_siisa_maxBCRA6m,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_maxBCRA12m' THEN Valor END) AS pol_pol_pol_siisa_maxBCRA12m,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_maxBCRA24m' THEN Valor END) AS pol_pol_pol_siisa_maxBCRA24m,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_Posee_sit1' THEN Valor END) AS pol_pol_pol_Posee_sit1,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt1Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt1Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt2Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt2Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt3Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt3Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt4Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt4Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt5Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt5Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt6Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt6Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt7Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt7Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt8Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt8Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt9Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt9Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_bcraEnt10Sit' THEN Valor END) AS pol_pol_pol_siisa_bcraEnt10Sit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_Cant_Sit_BCRA_mayor_a_2' THEN Valor END) AS pol_pol_pol_Cant_Sit_BCRA_mayor_a_2,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant1s' THEN Valor END) AS pol_pol_pol_siisa_cant1s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant2s' THEN Valor END) AS pol_pol_pol_siisa_cant2s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant3s' THEN Valor END) AS pol_pol_pol_siisa_cant3s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant4s' THEN Valor END) AS pol_pol_pol_siisa_cant4s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant5s' THEN Valor END) AS pol_pol_pol_siisa_cant5s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_cant6s' THEN Valor END) AS pol_pol_pol_siisa_cant6s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto1s' THEN Valor END) AS pol_pol_pol_siisa_monto1s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto2s' THEN Valor END) AS pol_pol_pol_siisa_monto2s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto3s' THEN Valor END) AS pol_pol_pol_siisa_monto3s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto4s' THEN Valor END) AS pol_pol_pol_siisa_monto4s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto5s' THEN Valor END) AS pol_pol_pol_siisa_monto5s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monto6s' THEN Valor END) AS pol_pol_pol_siisa_monto6s,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_score' THEN Valor END) AS pol_pol_pol_siisa_score,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_scorePoblacion' THEN Valor END) AS pol_pol_pol_siisa_scorePoblacion,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_autonomo' THEN Valor END) AS pol_pol_pol_siisa_autonomo,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_jubilado' THEN Valor END) AS pol_pol_pol_siisa_jubilado,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monotributo' THEN Valor END) AS pol_pol_pol_siisa_monotributo,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_monotributoCategoria' THEN Valor END) AS pol_pol_pol_siisa_monotributoCategoria,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_relDep' THEN Valor END) AS pol_pol_pol_siisa_relDep,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_relDepMeses' THEN Valor END) AS pol_pol_pol_siisa_relDepMeses,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_relDepCuit' THEN Valor END) AS pol_pol_pol_siisa_relDepCuit,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_sectorLaboral' THEN Valor END) AS pol_pol_pol_siisa_sectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_siisa_subsectorLaboral' THEN Valor END) AS pol_pol_pol_siisa_subsectorLaboral,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_sit_laboral' THEN Valor END) AS pol_pol_pol_sit_laboral,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_beneficio_ok' THEN Valor END) AS pol_pol_pol_beneficio_ok,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_poseeBeneficio' THEN Valor END) AS pol_pol_pol_poseeBeneficio,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_previsionado' THEN Valor END) AS pol_pol_pol_previsionado,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_enListaNegra' THEN Valor END) AS pol_pol_pol_enListaNegra,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_enEstudio' THEN Valor END) AS pol_pol_pol_enEstudio,
+        MAX(CASE WHEN Clave = 'pol_pol_pol_cliente' THEN VALOR END) as pol_pol_pol_cliente
+    FROM
+        datosXML
+    GROUP BY
+        ID, Fecha, Resultado, Estado
+)
+-- =====================================================
+-- SELECT FINAL CON COALESCE PARA OBTENER VALOR FINAL
+-- Prioridad: sin prefijo -> pol_ -> pol_pol_ -> pol_pol_pol_
+-- =====================================================
+SELECT
+    ID,
+    Fecha,
+    Resultado,
+    Estado,
+    case when executedPolicy = 44 or pol_executedPolicy = 44 or pol_pol_executedPolicy = 44 or pol_pol_pol_executedPolicy = 44 then 1 else 0 end oferta_predefinida,
+    -- =====================================================
+    -- VARIABLES FINALES CONSOLIDADAS
+    -- =====================================================
+    -- Política ejecutada
+    COALESCE(executedPolicy, pol_executedPolicy, pol_pol_executedPolicy, pol_pol_pol_executedPolicy) AS executedPolicy_final,
+    -- INGRESOS
+    COALESCE(Ingreso_considerado, pol_Ingreso_considerado, pol_pol_Ingreso_considerado, pol_pol_pol_Ingreso_considerado) AS Ingreso_considerado_final,
+    COALESCE(ingresoNeto, pol_ingresoNeto, pol_pol_ingresoNeto, pol_pol_pol_ingresoNeto) AS ingresoNeto_final,
+    COALESCE(ingresoLiquido, pol_ingresoLiquido, pol_pol_ingresoLiquido, pol_pol_pol_ingresoLiquido) AS ingresoLiquido_final,
+    -- ENDEUDAMIENTO
+    COALESCE(EndeudamientoActual_SIISA, pol_EndeudamientoActual_SIISA, pol_pol_EndeudamientoActual_SIISA, pol_pol_pol_EndeudamientoActual_SIISA) AS EndeudamientoActual_SIISA_final,
+    COALESCE(EndeudamientoActual, pol_EndeudamientoActual, pol_pol_EndeudamientoActual, pol_pol_pol_EndeudamientoActual) AS EndeudamientoActual_final,
+    COALESCE(CantidadSueldoTomado_SIISA, pol_CantidadSueldoTomado_SIISA, pol_pol_CantidadSueldoTomado_SIISA, pol_pol_pol_CantidadSueldoTomado_SIISA) AS CantidadSueldoTomado_SIISA_final,
+    -- RCI Y SUELDOS
+    COALESCE(RCI, pol_RCI, pol_pol_RCI, pol_pol_pol_RCI) AS RCI_final,
+    COALESCE(cant_sueldos, pol_cant_sueldos, pol_pol_cant_sueldos, pol_pol_pol_cant_sueldos) AS cant_sueldos_final,
+    -- BANCO
+    COALESCE(bancoconvenio, pol_bancoconvenio, pol_pol_bancoconvenio, pol_pol_pol_bancoconvenio) AS bancoconvenio_final,
+    COALESCE(nroBanco, pol_nroBanco, pol_pol_nroBanco, pol_pol_pol_nroBanco) AS nroBanco_final,
+    -- MONTO MÁXIMO
+    COALESCE(Monto_Max, pol_Monto_Max, pol_pol_Monto_Max, pol_pol_pol_Monto_Max) AS Monto_Max_final,
+    -- SITUACIÓN BCRA MÁXIMA
+    COALESCE(siisa_maxBCRA, pol_siisa_maxBCRA, pol_pol_siisa_maxBCRA, pol_pol_pol_siisa_maxBCRA) AS siisa_maxBCRA_final,
+    COALESCE(siisa_maxBCRA6m, pol_siisa_maxBCRA6m, pol_pol_siisa_maxBCRA6m, pol_pol_pol_siisa_maxBCRA6m) AS siisa_maxBCRA6m_final,
+    COALESCE(siisa_maxBCRA12m, pol_siisa_maxBCRA12m, pol_pol_siisa_maxBCRA12m, pol_pol_pol_siisa_maxBCRA12m) AS siisa_maxBCRA12m_final,
+    COALESCE(siisa_maxBCRA24m, pol_siisa_maxBCRA24m, pol_pol_siisa_maxBCRA24m, pol_pol_pol_siisa_maxBCRA24m) AS siisa_maxBCRA24m_final,
+    COALESCE(Posee_sit1, pol_Posee_sit1, pol_pol_Posee_sit1, pol_pol_pol_Posee_sit1) AS Posee_sit1_final,
+    -- SITUACIÓN POR ENTIDAD BCRA (1-10)
+    COALESCE(siisa_bcraEnt1Sit, pol_siisa_bcraEnt1Sit, pol_pol_siisa_bcraEnt1Sit, pol_pol_pol_siisa_bcraEnt1Sit) AS siisa_bcraEnt1Sit_final,
+    COALESCE(siisa_bcraEnt2Sit, pol_siisa_bcraEnt2Sit, pol_pol_siisa_bcraEnt2Sit, pol_pol_pol_siisa_bcraEnt2Sit) AS siisa_bcraEnt2Sit_final,
+    COALESCE(siisa_bcraEnt3Sit, pol_siisa_bcraEnt3Sit, pol_pol_siisa_bcraEnt3Sit, pol_pol_pol_siisa_bcraEnt3Sit) AS siisa_bcraEnt3Sit_final,
+    COALESCE(siisa_bcraEnt4Sit, pol_siisa_bcraEnt4Sit, pol_pol_siisa_bcraEnt4Sit, pol_pol_pol_siisa_bcraEnt4Sit) AS siisa_bcraEnt4Sit_final,
+    COALESCE(siisa_bcraEnt5Sit, pol_siisa_bcraEnt5Sit, pol_pol_siisa_bcraEnt5Sit, pol_pol_pol_siisa_bcraEnt5Sit) AS siisa_bcraEnt5Sit_final,
+    COALESCE(siisa_bcraEnt6Sit, pol_siisa_bcraEnt6Sit, pol_pol_siisa_bcraEnt6Sit, pol_pol_pol_siisa_bcraEnt6Sit) AS siisa_bcraEnt6Sit_final,
+    COALESCE(siisa_bcraEnt7Sit, pol_siisa_bcraEnt7Sit, pol_pol_siisa_bcraEnt7Sit, pol_pol_pol_siisa_bcraEnt7Sit) AS siisa_bcraEnt7Sit_final,
+    COALESCE(siisa_bcraEnt8Sit, pol_siisa_bcraEnt8Sit, pol_pol_siisa_bcraEnt8Sit, pol_pol_pol_siisa_bcraEnt8Sit) AS siisa_bcraEnt8Sit_final,
+    COALESCE(siisa_bcraEnt9Sit, pol_siisa_bcraEnt9Sit, pol_pol_siisa_bcraEnt9Sit, pol_pol_pol_siisa_bcraEnt9Sit) AS siisa_bcraEnt9Sit_final,
+    COALESCE(siisa_bcraEnt10Sit, pol_siisa_bcraEnt10Sit, pol_pol_siisa_bcraEnt10Sit, pol_pol_pol_siisa_bcraEnt10Sit) AS siisa_bcraEnt10Sit_final,
+    -- CANTIDAD SITUACIONES BCRA
+    COALESCE(Cant_Sit_BCRA_mayor_a_2, pol_Cant_Sit_BCRA_mayor_a_2, pol_pol_Cant_Sit_BCRA_mayor_a_2, pol_pol_pol_Cant_Sit_BCRA_mayor_a_2) AS Cant_Sit_BCRA_mayor_a_2_final,
+  -- CANTIDAD POR SITUACIÓN (1-6)
+    COALESCE(siisa_cant1s, pol_siisa_cant1s, pol_pol_siisa_cant1s, pol_pol_pol_siisa_cant1s) AS siisa_cant1s_final,
+    COALESCE(siisa_cant2s, pol_siisa_cant2s, pol_pol_siisa_cant2s, pol_pol_pol_siisa_cant2s) AS siisa_cant2s_final,
+    COALESCE(siisa_cant3s, pol_siisa_cant3s, pol_pol_siisa_cant3s, pol_pol_pol_siisa_cant3s) AS siisa_cant3s_final,
+    COALESCE(siisa_cant4s, pol_siisa_cant4s, pol_pol_siisa_cant4s, pol_pol_pol_siisa_cant4s) AS siisa_cant4s_final,
+    COALESCE(siisa_cant5s, pol_siisa_cant5s, pol_pol_siisa_cant5s, pol_pol_pol_siisa_cant5s) AS siisa_cant5s_final,
+    COALESCE(siisa_cant6s, pol_siisa_cant6s, pol_pol_siisa_cant6s, pol_pol_pol_siisa_cant6s) AS siisa_cant6s_final,
+    -- MONTO POR SITUACIÓN (1-6)
+    COALESCE(siisa_monto1s, pol_siisa_monto1s, pol_pol_siisa_monto1s, pol_pol_pol_siisa_monto1s) AS siisa_monto1s_final,
+    COALESCE(siisa_monto2s, pol_siisa_monto2s, pol_pol_siisa_monto2s, pol_pol_pol_siisa_monto2s) AS siisa_monto2s_final,
+    COALESCE(siisa_monto3s, pol_siisa_monto3s, pol_pol_siisa_monto3s, pol_pol_pol_siisa_monto3s) AS siisa_monto3s_final,
+    COALESCE(siisa_monto4s, pol_siisa_monto4s, pol_pol_siisa_monto4s, pol_pol_pol_siisa_monto4s) AS siisa_monto4s_final,
+    COALESCE(siisa_monto5s, pol_siisa_monto5s, pol_pol_siisa_monto5s, pol_pol_pol_siisa_monto5s) AS siisa_monto5s_final,
+    COALESCE(siisa_monto6s, pol_siisa_monto6s, pol_pol_siisa_monto6s, pol_pol_pol_siisa_monto6s) AS siisa_monto6s_final,
+    -- SCORE SIISA
+    COALESCE(siisa_score, pol_siisa_score, pol_pol_siisa_score, pol_pol_pol_siisa_score) AS siisa_score_final,
+    COALESCE(siisa_scorePoblacion, pol_siisa_scorePoblacion, pol_pol_siisa_scorePoblacion, pol_pol_pol_siisa_scorePoblacion) AS siisa_scorePoblacion_final,
+    -- SITUACIÓN LABORAL
+    COALESCE(siisa_autonomo, pol_siisa_autonomo, pol_pol_siisa_autonomo, pol_pol_pol_siisa_autonomo) AS siisa_autonomo_final,
+    COALESCE(siisa_jubilado, pol_siisa_jubilado, pol_pol_siisa_jubilado, pol_pol_pol_siisa_jubilado) AS siisa_jubilado_final,
+    COALESCE(siisa_monotributo, pol_siisa_monotributo, pol_pol_siisa_monotributo, pol_pol_pol_siisa_monotributo) AS siisa_monotributo_final,
+    COALESCE(siisa_monotributoCategoria, pol_siisa_monotributoCategoria, pol_pol_siisa_monotributoCategoria, pol_pol_pol_siisa_monotributoCategoria) AS siisa_monotributoCategoria_final,
+    COALESCE(siisa_relDep, pol_siisa_relDep, pol_pol_siisa_relDep, pol_pol_pol_siisa_relDep) AS siisa_relDep_final,
+    COALESCE(siisa_relDepMeses, pol_siisa_relDepMeses, pol_pol_siisa_relDepMeses, pol_pol_pol_siisa_relDepMeses) AS siisa_relDepMeses_final,
+    COALESCE(siisa_relDepCuit, pol_siisa_relDepCuit, pol_pol_siisa_relDepCuit, pol_pol_pol_siisa_relDepCuit) AS siisa_relDepCuit_final,
+    COALESCE(siisa_sectorLaboral, pol_siisa_sectorLaboral, pol_pol_siisa_sectorLaboral, pol_pol_pol_siisa_sectorLaboral) AS siisa_sectorLaboral_final,
+    COALESCE(siisa_subsectorLaboral, pol_siisa_subsectorLaboral, pol_pol_siisa_subsectorLaboral, pol_pol_pol_siisa_subsectorLaboral) AS siisa_subsectorLaboral_final,
+    COALESCE(sit_laboral, pol_sit_laboral, pol_pol_sit_laboral, pol_pol_pol_sit_laboral) AS sit_laboral_final,
+    -- BENEFICIOS Y FLAGS
+    COALESCE(beneficio_ok, pol_beneficio_ok, pol_pol_beneficio_ok, pol_pol_pol_beneficio_ok) AS beneficio_ok_final,
+    COALESCE(poseeBeneficio, pol_poseeBeneficio, pol_pol_poseeBeneficio, pol_pol_pol_poseeBeneficio) AS poseeBeneficio_final,
+    COALESCE(previsionado, pol_previsionado, pol_pol_previsionado, pol_pol_pol_previsionado) AS previsionado_final,
+    COALESCE(enListaNegra, pol_enListaNegra, pol_pol_enListaNegra, pol_pol_pol_enListaNegra) AS enListaNegra_final,
+    COALESCE(cliente, pol_cliente, pol_pol_cliente, pol_pol_pol_cliente) AS cliente_final,
+    COALESCE(enEstudio, pol_enEstudio, pol_pol_enEstudio, pol_pol_pol_enEstudio) AS enEstudio_final
+FROM datos_pivoteados;
+
+
+-- ML.vw_analisis_sueldos_bna source
+
+CREATE OR ALTER   view ml.vw_analisis_sueldos_bna as 
+select 
+	-- =====================================
+	-- Identificación
+	-- =====================================
+	bcd.PersonaId,
+	-- =====================================
+	-- Contexto / Origen
+	-- =====================================
+	OrigenOperacion,
+	Sucursal,
+	CanalVenta,
+	Provincia,
+	bcd.FechaIngreso,
+	-- =====================================
+	-- Situación laboral y tipo de cliente
+	-- =====================================
+	SituacionLaboral					as SituacionLaboralActual,
+	SituacionLaboralCredito,
+	bcd.SituacionLaboralActividadCredito	as ActividadLaboral,
+	SituacionLaboralActividadCredito		as TipoClienteFoto,
+	bcd.EmpleadorCredito,
+	-- =====================================
+	-- Ingresos base
+	-- =====================================
+	ingresos							as IngresoNeto,
+	IngresoBase							as IngresoConsiderado,
+	-- =====================================
+	-- Bucketización
+	-- =====================================
+	case 
+		when ingresos < 100000 then '0 - 100k'
+		when ingresos < 200000 then '100k - 200k'
+		when ingresos < 300000 then '200k - 300k'
+		when ingresos < 400000 then '300k - 400k'
+		when ingresos < 500000 then '400k - 500k'
+		when ingresos < 600000 then '500k - 600k'
+		when ingresos < 700000 then '600k - 700k'
+		when ingresos < 800000 then '700k - 800k'
+		when ingresos < 900000 then '800k - 900k'
+		when ingresos < 1000000 then '900k - 1M'
+		when ingresos < 2000000 then '1M - 2M'
+		when ingresos < 3000000 then '2M - 3M'
+		when ingresos < 4000000 then '3M - 4M'
+		when ingresos < 5000000 then '4M - 5M'
+		else '>= 5M'
+	end as Bucket_IngresoNeto,
+	case 
+		when IngresoBase < 100000 then '0 - 100k'
+		when IngresoBase < 200000 then '100k - 200k'
+		when IngresoBase < 300000 then '200k - 300k'
+		when IngresoBase < 400000 then '300k - 400k'
+		when IngresoBase < 500000 then '400k - 500k'
+		when IngresoBase < 600000 then '500k - 600k'
+		when IngresoBase < 700000 then '600k - 700k'
+		when IngresoBase < 800000 then '700k - 800k'
+		when IngresoBase < 900000 then '800k - 900k'
+		when IngresoBase < 1000000 then '900k - 1M'
+		when IngresoBase < 2000000 then '1M - 2M'
+		when IngresoBase < 3000000 then '2M - 3M'
+		when IngresoBase < 4000000 then '3M - 4M'
+		when IngresoBase < 5000000 then '4M - 5M'
+		else '>= 5M'
+	end as Bucket_IngresoConsiderado
+from SmarterFinancial.dbo.BaseCompletaDiaria bcd
+where PersonaId in (select distinct personaid from BasesExternas.ML.vw_filtro_ml);
+
+
+-- ML.vw_filtro_ml source
+
+-- ML.vw_Personas_Liquidadas_2020 source
+
+CREATE OR ALTER view ML.vw_filtro_ml as 
+SELECT DISTINCT personaid
+FROM SmarterFinancial.dbo.BaseCompletaDiaria bcd
+WHERE fechaLiquidacion >= '2023-01-01'
+  AND BancoOriginal = 'BANCO DE LA NACIÓN ARGENTINA'
+  AND (
+        producto = 'CBU'
+        OR [Plan] LIKE '%CBU%'
+        OR producto LIKE '%TD%'
+        OR [Plan] LIKE '%TD%'
+        OR producto LIKE '%PAGO VOLUNTARIO%'
+        OR [Plan] LIKE '%PAGO VOLUNTARIO%'
+        OR producto LIKE '%PV%'
+        OR [Plan] LIKE '%PV%'
+      )
+  AND EnteDescripcion NOT LIKE '%FINADI COMPRAS%'
+  AND EnteDescripcion NOT LIKE '%ARGEN COMPRAS%';

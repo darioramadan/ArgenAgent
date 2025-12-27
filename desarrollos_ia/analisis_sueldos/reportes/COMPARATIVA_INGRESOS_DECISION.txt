@@ -1,0 +1,113 @@
+================================================================================
+          COMPARATIVA: INGRESO NETO vs INGRESO CONSIDERADO - DECISION
+================================================================================
+
+Fecha: 15/12/2024
+Basado en: INFORME_CONSOLIDADO_SUELDOS.txt (11/12/2024)
+
+================================================================================
+     10 RAZONES PARA NO USAR INGRESO CONSIDERADO
+================================================================================
+
+1. ALTISIMO PORCENTAJE DE CEROS
+   25-43% de valores en cero segun el criterio de agrupacion - dato
+   practicamente faltante.
+
+2. EMPEORA CON DATOS RECIENTES
+   Al tomar el ultimo registro sube a 42.8% en cero (vs 25.5% en todos
+   los registros).
+
+3. FUERZAS ARMADAS/SEGURIDAD INUTILIZABLE
+   57-80% de valores en cero para Policia Federal, Gendarmeria, Armada, etc.
+
+4. TESORERIA PROVINCIAL DESTRUIDO
+   83.6% en cero - no sirve para ese segmento.
+
+5. "SIN EMPLEADOR DEFINIDO" MUY DEFICIENTE
+   39-59% sin dato.
+
+6. DISTRIBUCION ARTIFICIALMENTE SESGADA
+   46% concentrado en bucket 100k-200k, parece valor calculado/sistema.
+
+7. SISTEMATICAMENTE SUBESTIMA
+   Es MENOR que el IngresoNeto en la mayoria de los casos (matriz cruzada
+   lo demuestra).
+
+8. ANSES DEGRADADO
+   18-36% en cero para el 76% de la cartera.
+
+9. CALIDAD MUY BAJA
+   1-2 estrellas de 5 segun el informe.
+
+10. SUGIERE PROBLEMA DE CARGA ESTRUCTURAL
+    La calidad empeora en registros mas nuevos, no se esta completando bien.
+
+================================================================================
+     10 RAZONES PARA NO USAR INGRESO NETO
+================================================================================
+
+1. OUTLIERS EXTREMOS ABSURDOS
+   Valores como $27,330,930,778 (claramente errores de carga).
+
+2. VALORES PLACEHOLDER
+   Patrones tipo 1111111111, 222222222, 88888888 que son errores de sistema.
+
+3. REQUIERE LIMPIEZA OBLIGATORIA
+   Sin filtrar >$10M, los promedios y estadisticas se distorsionan.
+
+4. 5-11% DE VALORES EN CERO
+   No es despreciable, hay faltantes tambien.
+
+5. CALIDAD DEGRADA EN ULTIMOS REGISTROS
+   Pasa de 5.3% a 11.1% en cero al usar el mas reciente.
+
+6. ANSES CON PROBLEMAS
+   6-14% en cero para el segmento principal.
+
+7. VALORES SOSPECHOSOS DE DEFAULTS
+   $50,000, $300,000, $350,000 aparecen muy frecuentemente (posibles valores
+   de referencia).
+
+8. NO REFLEJA CAPACIDAD DE PAGO REAL
+   Es bruto, no considera deducciones que ya tiene el empleado.
+
+9. 21% EN BUCKET MAS BAJO (0-100K)
+   Alta concentracion incluye ceros y posibles errores.
+
+10. ERRORES DE CARGA IDENTIFICABLES PERO PERSISTENTES
+    Patrones secuenciales (87654321) indican problemas de QA en origen.
+
+================================================================================
+                         CONCLUSION Y DECISION
+================================================================================
+
+COLUMNA RECOMENDADA: INGRESO NETO
+
+TABLA COMPARATIVA:
++---------------------+---------------+---------------------+
+| Criterio            | IngresoNeto   | IngresoConsiderado  |
++---------------------+---------------+---------------------+
+| Cobertura con valor | 89-95%        | 57-74%              |
+| Calidad general     | 3-4 estrellas | 1-2 estrellas       |
+| Problema principal  | Outliers      | Faltantes masivos   |
+| Solucion            | Filtrar >$10M | No tiene solucion   |
++---------------------+---------------+---------------------+
+
+JUSTIFICACION:
+
+Los problemas de IngresoNeto son CORREGIBLES:
+- Filtrar valores > $10,000,000
+- Excluir patrones absurdos (1111111111, etc.)
+
+Los problemas de IngresoConsiderado son ESTRUCTURALES:
+- 25-43% sin dato
+- No hay forma de recuperar esa informacion
+- Afecta especialmente a empleadores clave
+
+PUNTO CLAVE PARA SCORING CREDITICIO:
+Es preferible un dato con ruido filtrable que un dato con huecos masivos
+imposibles de imputar.
+
+================================================================================
+                              FIN DEL DOCUMENTO
+================================================================================

@@ -1,0 +1,201 @@
+================================================================================
+          ANÁLISIS DE SUELDOS - ÚLTIMO REGISTRO POR PERSONA
+================================================================================
+
+FECHA: 11/12/2024
+ARCHIVO ORIGEN: analisis_sueldos.csv
+CRITERIO: Último registro por PersonaId según FechaIngreso
+
+================================================================================
+RESUMEN GENERAL
+================================================================================
+
+Total registros originales:  154,253
+Personas únicas (PersonaId):  57,318
+Promedio registros/persona:     2.7
+
+================================================================================
+1. INGRESO NETO
+================================================================================
+
+COMPLETITUD:
+- En cero:      6,385  (11.14%)
+- En blanco:       63   (0.11%)
+- Con valor:   50,870  (88.75%)
+
+DISTRIBUCIÓN POR BUCKET:
+Bucket           Cantidad      %
+---------------------------------
+0 - 100k          17,654   30.8%  <-- Alta concentración
+100k - 200k        4,715    8.2%
+200k - 300k       14,920   26.0%
+300k - 400k        9,079   15.8%
+400k - 500k        3,729    6.5%
+500k - 600k        1,830    3.2%
+600k - 700k        1,112    1.9%
+700k - 800k          774    1.4%
+800k - 900k          693    1.2%
+900k - 1M            569    1.0%
+1M - 2M            1,695    3.0%
+2M - 3M              268    0.5%
+3M - 4M               48    0.1%
+4M - 5M               36    0.1%
+>= 5M                196    0.3%
+
+================================================================================
+2. INGRESO CONSIDERADO
+================================================================================
+
+COMPLETITUD:
+- En cero:     24,531  (42.80%)  <-- PROBLEMA MUY GRAVE
+- En blanco:       63   (0.11%)
+- Con valor:   32,724  (57.09%)
+
+DISTRIBUCIÓN POR BUCKET:
+Bucket           Cantidad      %
+---------------------------------
+0 - 100k          25,812   45.0%  <-- Incluye los ceros
+100k - 200k       21,223   37.0%  <-- Muy concentrado
+200k - 300k        5,092    8.9%
+300k - 400k        2,385    4.2%
+400k - 500k          817    1.4%
+500k - 600k          569    1.0%
+600k - 700k          340    0.6%
+700k - 800k          253    0.4%
+800k - 900k          166    0.3%
+900k - 1M            127    0.2%
+1M - 2M              403    0.7%
+2M - 3M               49    0.1%
+3M - 4M                9    0.02%
+4M - 5M                3    0.01%
+>= 5M                 70    0.1%
+
+================================================================================
+3. OUTLIERS DETECTADOS (ERRORES DE DATOS)
+================================================================================
+
+INGRESO NETO - Valores absurdos (claramente errores):
+- 27,330,930,778
+- 1,111,111,111  (patrón repetitivo)
+- 736,386,484
+- 252,522,222    (patrón repetitivo)
+- 222,222,222    (patrón repetitivo)
+- 111,111,111    (patrón repetitivo)
+- 88,888,888     (x3 registros, patrón repetitivo)
+- 87,654,321     (patrón secuencial)
+
+INGRESO CONSIDERADO - Valores altos (algunos pueden ser reales):
+- 24,623,809     <-- Posible error
+- 22,439,573     <-- Posible error
+- 10,091,056
+- 8,961,637
+- Resto < $8M (más plausibles para altos cargos)
+
+================================================================================
+4. MATRIZ CRUZADA - DISCREPANCIAS ENTRE COLUMNAS
+================================================================================
+
+TOP 20 COMBINACIONES MÁS FRECUENTES:
+Bucket Neto          Bucket Considerado    Cantidad     %
+----------------------------------------------------------
+0 - 100k             100k - 200k             8,629   15.1%
+0 - 100k             0 - 100k                7,688   13.4%
+200k - 300k          0 - 100k                6,352   11.1%  <-- Neto alto, Cons 0
+200k - 300k          100k - 200k             6,046   10.6%
+300k - 400k          0 - 100k                4,165    7.3%  <-- Neto alto, Cons 0
+300k - 400k          100k - 200k             2,828    4.9%
+100k - 200k          100k - 200k             2,418    4.2%  <-- Coinciden
+200k - 300k          200k - 300k             2,085    3.6%  <-- Coinciden
+400k - 500k          0 - 100k                1,768    3.1%  <-- Neto alto, Cons 0
+100k - 200k          0 - 100k                1,664    2.9%
+300k - 400k          300k - 400k             1,076    1.9%  <-- Coinciden
+1M - 2M              0 - 100k                1,034    1.8%  <-- Neto MUY alto, Cons 0
+500k - 600k          0 - 100k                  937    1.6%
+0 - 100k             200k - 300k               890    1.6%  <-- Cons > Neto (raro)
+300k - 400k          200k - 300k               848    1.5%
+
+HALLAZGO CRÍTICO:
+Registros donde Neto > 200k pero Considerado = 0:
+- 200k-300k con Cons 0:   6,352 (11.1%)
+- 300k-400k con Cons 0:   4,165  (7.3%)
+- 400k-500k con Cons 0:   1,768  (3.1%)
+- 500k-600k con Cons 0:     937  (1.6%)
+- 1M-2M con Cons 0:       1,034  (1.8%)
+TOTAL:                   14,256 (24.9%)
+
+================================================================================
+5. VALORES FRECUENTES SOSPECHOSOS
+================================================================================
+
+INGRESO NETO - Valores redondos muy frecuentes:
+Valor        Cantidad   Observación
+-------------------------------------
+0              6,385    Sin dato
+50,000         1,604    Posible default
+300,000          966    Valor redondo
+350,000          884    Valor redondo
+45,000           674    Posible default
+450,000          540    Valor redondo
+250,000          514    Valor redondo
+200,000          411    Valor redondo
+400,000          381    Valor redondo
+500,000          355    Valor redondo
+78,000           314    Valor específico (¿jubilación mínima?)
+
+INGRESO CONSIDERADO - Valores específicos muy frecuentes:
+Valor        Cantidad   Observación
+-------------------------------------
+0             24,531    SIN DATO (42.8%!)
+130,263          982    Posible valor calculado/sistema
+186,091          444    Posible valor calculado/sistema
+184,420          213    Posible valor calculado/sistema
+248,313          122    Posible valor calculado/sistema
+118,407          115    Posible valor calculado/sistema
+
+================================================================================
+6. COMPARATIVA: TODOS LOS REGISTROS vs ÚLTIMO REGISTRO
+================================================================================
+
+Métrica                    TODOS       ÚLTIMO      Variación
+--------------------------------------------------------------
+Total registros           154,253      57,318       -62.8%
+IngresoNeto en 0            5.32%      11.14%       +5.82pp
+IngresoConsiderado en 0    25.49%      42.80%      +17.31pp
+
+INTERPRETACIÓN:
+El % de ceros AUMENTA al quedarse con el último registro.
+Esto sugiere que los registros más recientes tienen PEOR calidad de dato.
+Posible causa: proceso de carga incompleto en operaciones recientes.
+
+================================================================================
+7. CONCLUSIONES Y RECOMENDACIONES
+================================================================================
+
+ESTADO DE LOS DATOS (Último registro por persona):
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ IngresoNeto:       ACEPTABLE (88.8% con datos, 11% en cero)                  ║
+║ IngresoConsiderado: MUY DEFICIENTE (42.8% en cero - casi la mitad!)          ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+COLUMNA RECOMENDADA: IngresoNeto (con reservas)
+
+ALERTAS IMPORTANTES:
+1. Al usar el último registro, la calidad del dato EMPEORA
+2. El 42.8% de IngresoConsiderado está en cero - inutilizable
+3. El 11.1% de IngresoNeto está en cero - mejorable pero aceptable
+4. Hay outliers absurdos que deben filtrarse (> $10M)
+
+ACCIONES SUGERIDAS:
+1. INVESTIGAR: ¿Por qué los registros más recientes tienen más ceros?
+2. LIMPIAR: Filtrar IngresoNeto > $10,000,000 (errores evidentes)
+3. ENRIQUECER: Para los 6,385 con IngresoNeto=0, buscar en registros anteriores
+4. NO USAR: IngresoConsiderado como fuente principal (42.8% vacío)
+5. ALTERNATIVA: Considerar usar el registro con mayor IngresoNeto en lugar del último
+
+CALIDAD GENERAL DEL DATO (último registro):
+- IngresoNeto:        ★★★☆☆ (3/5) - Bajó de 4/5
+- IngresoConsiderado: ★☆☆☆☆ (1/5) - Bajó de 2/5
+
+================================================================================
+                              FIN DEL INFORME
+================================================================================

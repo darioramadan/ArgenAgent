@@ -1,0 +1,147 @@
+================================================================================
+                    ANÁLISIS DE SUELDOS - INFORME COMPLETO
+================================================================================
+
+FECHA: 11/12/2024
+ARCHIVO: analisis_sueldos.csv
+TOTAL REGISTROS: 154,253
+
+================================================================================
+1. INGRESO NETO
+================================================================================
+
+COMPLETITUD:
+- En cero:    8,199  (5.32%)
+- En blanco:    224  (0.15%)
+- Con valor: 145,830 (94.54%)
+
+DISTRIBUCIÓN POR BUCKET:
+Bucket           Cantidad      %
+---------------------------------
+0 - 100k          32,794   21.3%
+100k - 200k       11,915    7.7%
+200k - 300k       42,788   27.7%  <-- Concentración
+300k - 400k       29,349   19.0%
+400k - 500k       11,875    7.7%
+500k - 600k        6,077    3.9%
+600k - 700k        3,554    2.3%
+700k - 800k        2,783    1.8%
+800k - 900k        2,350    1.5%
+900k - 1M          2,098    1.4%
+1M - 2M            6,771    4.4%
+2M - 3M            1,178    0.8%
+3M - 4M              163    0.1%
+4M - 5M               72    0.05%
+>= 5M                486    0.3%
+
+================================================================================
+2. INGRESO CONSIDERADO
+================================================================================
+
+COMPLETITUD:
+- En cero:   39,320 (25.49%)  <-- PROBLEMA GRAVE
+- En blanco:    224  (0.15%)
+- Con valor: 114,709 (74.36%)
+
+DISTRIBUCIÓN POR BUCKET:
+Bucket           Cantidad      %
+---------------------------------
+0 - 100k          43,102   28.0%
+100k - 200k       71,462   46.3%  <-- Muy concentrado
+200k - 300k       18,911   12.3%
+300k - 400k        8,913    5.8%
+400k - 500k        3,011    2.0%
+500k - 600k        2,397    1.6%
+600k - 700k        1,474    1.0%
+700k - 800k        1,193    0.8%
+800k - 900k          820    0.5%
+900k - 1M            584    0.4%
+1M - 2M            1,885    1.2%
+2M - 3M              218    0.1%
+3M - 4M               24    0.02%
+4M - 5M               11    0.01%
+>= 5M                248    0.2%
+
+================================================================================
+3. OUTLIERS DETECTADOS (ERRORES DE DATOS)
+================================================================================
+
+INGRESO NETO - Valores absurdos:
+- 27,330,930,778  (error de carga evidente)
+- 1,111,111,111   (x3 registros - placeholder)
+- 736,386,484     (x2 registros)
+- 252,522,222
+- 222,222,222
+- Patron: valores con digitos repetidos = errores
+
+INGRESO CONSIDERADO:
+- Máximo razonable: ~$3.9M
+- Sin outliers tan extremos como IngresoNeto
+
+================================================================================
+4. MATRIZ CRUZADA - DISCREPANCIAS ENTRE COLUMNAS
+================================================================================
+
+TOP 15 COMBINACIONES MÁS FRECUENTES:
+Bucket Neto          Bucket Considerado    Cantidad
+----------------------------------------------------
+200k - 300k          100k - 200k            25,276
+0 - 100k             100k - 200k            18,753
+300k - 400k          100k - 200k            13,717
+0 - 100k             0 - 100k               10,856
+200k - 300k          0 - 100k                9,436
+100k - 200k          100k - 200k             7,489
+300k - 400k          0 - 100k                6,983
+200k - 300k          200k - 300k             6,879
+300k - 400k          200k - 300k             4,150
+300k - 400k          300k - 400k             3,971
+400k - 500k          200k - 300k             3,185
+1M - 2M              0 - 100k                3,024
+400k - 500k          0 - 100k                2,989
+100k - 200k          0 - 100k                2,624
+400k - 500k          100k - 200k             2,552
+
+HALLAZGOS:
+- IngresoConsiderado tiende a ser MENOR que IngresoNeto
+- 39,320 registros tienen Considerado=0 pero Neto con valor
+- Concentración anómala en bucket 100k-200k de Considerado (46%)
+
+================================================================================
+5. VALORES FRECUENTES SOSPECHOSOS
+================================================================================
+
+IngresoNeto con muchas repeticiones exactas (posibles defaults):
+- 0         -> 4,501 veces
+- 50,000    -> 1,124 veces
+- 300,000   ->   877 veces
+- 350,000   ->   774 veces
+- 450,000   ->   541 veces
+- 78,000    ->   392 veces
+- 250,000   ->   385 veces
+
+================================================================================
+6. CONCLUSIONES Y RECOMENDACIONES
+================================================================================
+
+ESTADO DE LOS DATOS:
+╔══════════════════════════════════════════════════════════════════════════════╗
+║ IngresoNeto:       ACEPTABLE (94.5% con datos, requiere limpieza outliers)   ║
+║ IngresoConsiderado: DEFICIENTE (25% en cero, distribución sesgada)           ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+COLUMNA RECOMENDADA: IngresoNeto
+
+ACCIONES SUGERIDAS:
+1. Usar IngresoNeto como fuente principal de verdad
+2. Filtrar outliers > $10,000,000 (son errores evidentes)
+3. Para registros con IngresoNeto=0 y IngresoConsiderado>0, usar fallback
+4. Investigar por qué el 25% de IngresoConsiderado está en cero
+5. Revisar el proceso de carga que genera valores como 1111111111
+
+CALIDAD GENERAL DEL DATO:
+- IngresoNeto:       ★★★★☆ (4/5)
+- IngresoConsiderado: ★★☆☆☆ (2/5)
+
+================================================================================
+                              FIN DEL INFORME
+================================================================================

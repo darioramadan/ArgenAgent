@@ -1,0 +1,56 @@
+DEFINICIONES DE MORA
+
+Cliente moroso:
+- Cliente con Vector Mora > 2.
+
+Vectores:
+- Vector Mora: meses en deuda.
+- Vector Pago: meses sin pago.
+- El vector de mora y el vector de pago no necesariamente coinciden (pueden ser distintos).
+
+
+CALCULO DE PORCENTAJES DE MORA / PAGO
+
+Los porcentajes de mora o de pago se calculan de dos formas:
+
+1) Sobre capital
+- Saldo de capital en mora / Capital total
+- Se considera “en mora” cuando VM o VP > 2.
+
+2) Sobre monto total
+- Saldo total en mora / Monto total
+
+
+COMPOSICION DEL CREDITO
+
+- Los créditos se componen de:
+  - Capital
+  - Intereses
+- La compañía utiliza el sistema de amortización francés.
+
+Definiciones:
+- Monto total = Capital + Intereses
+- Saldo total = Saldo de capital + Saldo de intereses
+
+
+TABLAS Y BASES DE DATOS
+
+Base Completa Diaria (BCD):
+- Tabla donde están todos los datos de la empresa ya joineados.
+- Se utiliza principalmente para generar exportables de la herramienta.
+- Internamente nos referimos a ella como BCD.
+
+Base Total (BT):
+- Parte de la BCD como FROM.
+- Incluye transformaciones y enriquecimientos adicionales.
+- Internamente nos referimos a ella como BT.
+
+
+OTRAS DEFINICIONES CLAVE
+
+Gestiones:
+- Siempre que hablamos de gestiones nos referimos a la tabla GestionesMora.
+
+Motor:
+- Cuando hablamos del motor nos referimos al motor de decisiones de SIISA.
+- Está configurado con las políticas de riesgo definidas por la compañía.

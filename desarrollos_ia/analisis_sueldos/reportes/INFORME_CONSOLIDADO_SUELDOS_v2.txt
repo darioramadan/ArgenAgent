@@ -1,0 +1,639 @@
+================================================================================
+                    INFORME CONSOLIDADO - ANALISIS DE SUELDOS
+================================================================================
+
+FECHA DE ANALISIS: 11/12/2024
+ARCHIVO FUENTE: analisis_sueldos.csv
+PREPARADO POR: Analisis automatizado
+
+================================================================================
+                              INDICE
+================================================================================
+
+1. Resumen Ejecutivo
+2. Analisis con Todos los Registros (154,253 filas)
+   2.1 Completitud de Datos
+   2.2 Distribucion por Buckets
+   2.3 Matriz Cruzada
+   2.4 Apertura por Empleador
+3. Analisis con Ultimo Registro por Persona (57,318 personas)
+   3.1 Completitud de Datos
+   3.2 Distribucion por Buckets
+   3.3 Matriz Cruzada
+   3.4 Apertura por Empleador
+4. Comparativa entre ambos analisis
+5. Deteccion de Outliers y Errores
+6. Conclusiones y Recomendaciones
+7. APERTURA POR ORIGEN OPERACION (NUEVO)
+8. APERTURA POR SUCURSAL (NUEVO)
+
+================================================================================
+                        1. RESUMEN EJECUTIVO
+================================================================================
+
+Se analizaron dos columnas de ingresos: IngresoNeto e IngresoConsiderado.
+El objetivo fue determinar la calidad del dato y cual columna es mas confiable.
+
+CONCLUSION PRINCIPAL:
+IngresoNeto es la columna recomendada para uso, aunque requiere limpieza de
+outliers. IngresoConsiderado presenta un nivel de datos faltantes inaceptable
+(25-43% en cero segun el criterio de agrupacion).
+
+HALLAZGO CRITICO:
+La calidad del dato EMPEORA al usar el ultimo registro por persona, lo que
+sugiere problemas en el proceso de carga de datos recientes.
+
+================================================================================
+                2. ANALISIS CON TODOS LOS REGISTROS
+================================================================================
+
+Total de registros: 154,253
+
+                     2.1 COMPLETITUD DE DATOS
+                     ------------------------
+
+INGRESO NETO:
++-----------------+----------+---------+
+| Estado          | Cantidad |    %    |
++-----------------+----------+---------+
+| Con valor > 0   |  145,830 |  94.54% |
+| En cero         |    8,199 |   5.32% |
+| En blanco       |      224 |   0.15% |
++-----------------+----------+---------+
+
+INGRESO CONSIDERADO:
++-----------------+----------+---------+
+| Estado          | Cantidad |    %    |
++-----------------+----------+---------+
+| Con valor > 0   |  114,709 |  74.36% |
+| En cero         |   39,320 |  25.49% | <- PROBLEMA
+| En blanco       |      224 |   0.15% |
++-----------------+----------+---------+
+
+                   2.2 DISTRIBUCION POR BUCKETS
+                   ----------------------------
+
+INGRESO NETO:
++-----------------+----------+---------+
+| Bucket          | Cantidad |    %    |
++-----------------+----------+---------+
+| 0 - 100k        |   32,794 |  21.3%  |
+| 100k - 200k     |   11,915 |   7.7%  |
+| 200k - 300k     |   42,788 |  27.7%  | <- Concentracion
+| 300k - 400k     |   29,349 |  19.0%  |
+| 400k - 500k     |   11,875 |   7.7%  |
+| 500k - 600k     |    6,077 |   3.9%  |
+| 600k - 700k     |    3,554 |   2.3%  |
+| 700k - 800k     |    2,783 |   1.8%  |
+| 800k - 900k     |    2,350 |   1.5%  |
+| 900k - 1M       |    2,098 |   1.4%  |
+| 1M - 2M         |    6,771 |   4.4%  |
+| 2M - 3M         |    1,178 |   0.8%  |
+| 3M - 4M         |      163 |   0.1%  |
+| 4M - 5M         |       72 |   0.05% |
+| >= 5M           |      486 |   0.3%  |
++-----------------+----------+---------+
+
+INGRESO CONSIDERADO:
++-----------------+----------+---------+
+| Bucket          | Cantidad |    %    |
++-----------------+----------+---------+
+| 0 - 100k        |   43,102 |  28.0%  |
+| 100k - 200k     |   71,462 |  46.3%  | <- Muy concentrado
+| 200k - 300k     |   18,911 |  12.3%  |
+| 300k - 400k     |    8,913 |   5.8%  |
+| 400k - 500k     |    3,011 |   2.0%  |
+| 500k - 600k     |    2,397 |   1.6%  |
+| 600k - 700k     |    1,474 |   1.0%  |
+| 700k - 800k     |    1,193 |   0.8%  |
+| 800k - 900k     |      820 |   0.5%  |
+| 900k - 1M       |      584 |   0.4%  |
+| 1M - 2M         |    1,885 |   1.2%  |
+| 2M - 3M         |      218 |   0.1%  |
+| 3M - 4M         |       24 |   0.02% |
+| 4M - 5M         |       11 |   0.01% |
+| >= 5M           |      248 |   0.2%  |
++-----------------+----------+---------+
+
+                    2.3 MATRIZ CRUZADA DE BUCKETS
+                    -----------------------------
+
+TOP 15 combinaciones mas frecuentes (todos los registros):
+
++-------------------+------------------------+----------+
+| Bucket Neto       | Bucket Considerado     | Cantidad |
++-------------------+------------------------+----------+
+| 200k - 300k       | 100k - 200k            |   25,276 |
+| 0 - 100k          | 100k - 200k            |   18,753 |
+| 300k - 400k       | 100k - 200k            |   13,717 |
+| 0 - 100k          | 0 - 100k               |   10,856 |
+| 200k - 300k       | 0 - 100k               |    9,436 |
+| 100k - 200k       | 100k - 200k            |    7,489 |
+| 300k - 400k       | 0 - 100k               |    6,983 |
+| 200k - 300k       | 200k - 300k            |    6,879 |
+| 300k - 400k       | 200k - 300k            |    4,150 |
+| 300k - 400k       | 300k - 400k            |    3,971 |
+| 400k - 500k       | 200k - 300k            |    3,185 |
+| 1M - 2M           | 0 - 100k               |    3,024 |
+| 400k - 500k       | 0 - 100k               |    2,989 |
+| 100k - 200k       | 0 - 100k               |    2,624 |
+| 400k - 500k       | 100k - 200k            |    2,552 |
++-------------------+------------------------+----------+
+
+Observacion: IngresoConsiderado tiende a ser MENOR que IngresoNeto
+en la mayoria de los casos.
+
+                    2.4 APERTURA POR EMPLEADOR
+                    --------------------------
+
+TOP 10 EMPLEADORES POR CANTIDAD DE REGISTROS:
+
++--------------------------------------------+----------+---------+
+| Empleador                                  | Cantidad |    %    |
++--------------------------------------------+----------+---------+
+| ANSES                                      |  117,952 |  76.5%  |
+| SIN EMPLEADOR DEFINIDO                     |   20,969 |  13.6%  |
+| TESORERIA GENERAL DE LA PROVINCIA          |    3,428 |   2.2%  |
+| POLICIA FEDERAL ARGENTINA                  |      909 |   0.6%  |
+| GENDARMERIA NACIONAL                       |      678 |   0.4%  |
+| CONTADURIA GENERAL DEL EJERCITO            |      526 |   0.3%  |
+| ESTADO MAYOR GENERAL DE LA ARMADA          |      495 |   0.3%  |
+| PROVINCIA DE MENDOZA                       |      446 |   0.3%  |
+| PREFECTURA NAVAL ARGENTINA                 |      428 |   0.3%  |
+| MIN. DE EDUCACION, CIENCIA Y TECNOLOGIA    |      403 |   0.3%  |
++--------------------------------------------+----------+---------+
+
+CALIDAD DE DATOS POR EMPLEADOR (TODOS LOS REGISTROS):
+
++-----------------------------+--------+------------+------------+------------+------------+
+| Empleador                   | Total  | Neto en 0  | % Neto 0   | Cons en 0  | % Cons 0   |
++-----------------------------+--------+------------+------------+------------+------------+
+| ANSES                       |117,952 |      7,872 |      6.7%  |     20,844 |     17.7%  |
+| SIN EMPLEADOR DEFINIDO      | 20,969 |         87 |      0.4%  |      8,182 |     39.0%  |
+| TESORERIA GRAL PROVINCIA    |  3,428 |         15 |      0.4%  |      2,836 |     82.7%  |
+| POLICIA FEDERAL             |    909 |          8 |      0.9%  |        576 |     63.4%  |
+| GENDARMERIA NACIONAL        |    696 |          7 |      1.0%  |        400 |     57.5%  |
+| CONTADURIA GRAL EJERCITO    |    526 |         17 |      3.2%  |        320 |     60.8%  |
+| ARMADA                      |    495 |          4 |      0.8%  |        330 |     66.7%  |
+| PROVINCIA DE MENDOZA        |    446 |         24 |      5.4%  |        304 |     68.2%  |
++-----------------------------+--------+------------+------------+------------+------------+
+
+HALLAZGO CRITICO POR EMPLEADOR:
+- ANSES: Buena calidad en IngresoNeto (6.7% ceros), aceptable en Considerado (17.7%)
+- SIN EMPLEADOR: IngresoNeto casi completo (0.4% ceros), pero 39% sin Considerado
+- TESORERIA PCIA: 82.7% de IngresoConsiderado en cero - practicamente inutilizable
+- FUERZAS ARMADAS/SEGURIDAD: 57-67% de IngresoConsiderado en cero
+
+================================================================================
+            3. ANALISIS CON ULTIMO REGISTRO POR PERSONA
+================================================================================
+
+Total de personas unicas: 57,318
+Promedio de registros por persona: 2.7
+
+                     3.1 COMPLETITUD DE DATOS
+                     ------------------------
+
+INGRESO NETO:
++-----------------+----------+---------+
+| Estado          | Cantidad |    %    |
++-----------------+----------+---------+
+| Con valor > 0   |   50,870 |  88.75% |
+| En cero         |    6,385 |  11.14% |
+| En blanco       |       63 |   0.11% |
++-----------------+----------+---------+
+
+INGRESO CONSIDERADO:
++-----------------+----------+---------+
+| Estado          | Cantidad |    %    |
++-----------------+----------+---------+
+| Con valor > 0   |   32,724 |  57.09% |
+| En cero         |   24,531 |  42.80% | <- MUY GRAVE
+| En blanco       |       63 |   0.11% |
++-----------------+----------+---------+
+
+                   3.2 DISTRIBUCION POR BUCKETS
+                   ----------------------------
+
+INGRESO NETO:
++-----------------+----------+---------+
+| Bucket          | Cantidad |    %    |
++-----------------+----------+---------+
+| 0 - 100k        |   17,654 |  30.8%  | <- Alta concentracion
+| 100k - 200k     |    4,715 |   8.2%  |
+| 200k - 300k     |   14,920 |  26.0%  |
+| 300k - 400k     |    9,079 |  15.8%  |
+| 400k - 500k     |    3,729 |   6.5%  |
+| 500k - 600k     |    1,830 |   3.2%  |
+| 600k - 700k     |    1,112 |   1.9%  |
+| 700k - 800k     |      774 |   1.4%  |
+| 800k - 900k     |      693 |   1.2%  |
+| 900k - 1M       |      569 |   1.0%  |
+| 1M - 2M         |    1,695 |   3.0%  |
+| 2M - 3M         |      268 |   0.5%  |
+| 3M - 4M         |       48 |   0.1%  |
+| 4M - 5M         |       36 |   0.1%  |
+| >= 5M           |      196 |   0.3%  |
++-----------------+----------+---------+
+
+INGRESO CONSIDERADO:
++-----------------+----------+---------+
+| Bucket          | Cantidad |    %    |
++-----------------+----------+---------+
+| 0 - 100k        |   25,812 |  45.0%  | <- Incluye ceros
+| 100k - 200k     |   21,223 |  37.0%  | <- Muy concentrado
+| 200k - 300k     |    5,092 |   8.9%  |
+| 300k - 400k     |    2,385 |   4.2%  |
+| 400k - 500k     |      817 |   1.4%  |
+| 500k - 600k     |      569 |   1.0%  |
+| 600k - 700k     |      340 |   0.6%  |
+| 700k - 800k     |      253 |   0.4%  |
+| 800k - 900k     |      166 |   0.3%  |
+| 900k - 1M       |      127 |   0.2%  |
+| 1M - 2M         |      403 |   0.7%  |
+| 2M - 3M         |       49 |   0.1%  |
+| 3M - 4M         |        9 |   0.02% |
+| 4M - 5M         |        3 |   0.01% |
+| >= 5M           |       70 |   0.1%  |
++-----------------+----------+---------+
+
+                    3.3 MATRIZ CRUZADA DE BUCKETS
+                    -----------------------------
+
+TOP 15 combinaciones mas frecuentes (ultimo registro):
+
++-------------------+------------------------+----------+--------+
+| Bucket Neto       | Bucket Considerado     | Cantidad |    %   |
++-------------------+------------------------+----------+--------+
+| 0 - 100k          | 100k - 200k            |    8,629 |  15.1% |
+| 0 - 100k          | 0 - 100k               |    7,688 |  13.4% |
+| 200k - 300k       | 0 - 100k               |    6,352 |  11.1% |
+| 200k - 300k       | 100k - 200k            |    6,046 |  10.6% |
+| 300k - 400k       | 0 - 100k               |    4,165 |   7.3% |
+| 300k - 400k       | 100k - 200k            |    2,828 |   4.9% |
+| 100k - 200k       | 100k - 200k            |    2,418 |   4.2% |
+| 200k - 300k       | 200k - 300k            |    2,085 |   3.6% |
+| 400k - 500k       | 0 - 100k               |    1,768 |   3.1% |
+| 100k - 200k       | 0 - 100k               |    1,664 |   2.9% |
+| 300k - 400k       | 300k - 400k            |    1,076 |   1.9% |
+| 1M - 2M           | 0 - 100k               |    1,034 |   1.8% |
+| 500k - 600k       | 0 - 100k               |      937 |   1.6% |
+| 0 - 100k          | 200k - 300k            |      890 |   1.6% |
+| 300k - 400k       | 200k - 300k            |      848 |   1.5% |
++-------------------+------------------------+----------+--------+
+
+CASOS CRITICOS - Neto con valor alto pero Considerado en 0:
++-------------------+----------+---------+
+| Bucket Neto       | Cantidad |    %    |
++-------------------+----------+---------+
+| 200k - 300k       |    6,352 |  11.1%  |
+| 300k - 400k       |    4,165 |   7.3%  |
+| 400k - 500k       |    1,768 |   3.1%  |
+| 500k - 600k       |      937 |   1.6%  |
+| 1M - 2M           |    1,034 |   1.8%  |
++-------------------+----------+---------+
+| TOTAL             |   14,256 |  24.9%  |
++-------------------+----------+---------+
+
+                    3.4 APERTURA POR EMPLEADOR
+                    --------------------------
+
+TOP 10 EMPLEADORES POR CANTIDAD DE PERSONAS:
+
++--------------------------------------------+----------+---------+
+| Empleador                                  | Personas |    %    |
++--------------------------------------------+----------+---------+
+| ANSES                                      |   43,860 |  76.5%  |
+| SIN EMPLEADOR DEFINIDO                     |    8,485 |  14.8%  |
+| TESORERIA GENERAL DE LA PROVINCIA          |    1,317 |   2.3%  |
+| ESTADO PROVINCIA DE SAN LUIS               |      279 |   0.5%  |
+| POLICIA FEDERAL ARGENTINA                  |      270 |   0.5%  |
+| PROVINCIA DE MENDOZA                       |      252 |   0.4%  |
+| GENDARMERIA NACIONAL                       |      245 |   0.4%  |
+| CONTADURIA GENERAL DEL EJERCITO            |      181 |   0.3%  |
+| ESTADO MAYOR GENERAL DE LA ARMADA          |      177 |   0.3%  |
+| PREFECTURA NAVAL ARGENTINA                 |      114 |   0.2%  |
++--------------------------------------------+----------+---------+
+
+CALIDAD DE DATOS POR EMPLEADOR (ULTIMO REGISTRO):
+
++-----------------------------+--------+------------+------------+------------+------------+
+| Empleador                   | Total  | Neto en 0  | % Neto 0   | Cons en 0  | % Cons 0   |
++-----------------------------+--------+------------+------------+------------+------------+
+| ANSES                       | 43,860 |      6,143 |     14.0%  |     15,634 |     35.6%  |
+| SIN EMPLEADOR DEFINIDO      |  8,485 |         44 |      0.5%  |      5,021 |     59.2%  |
+| TESORERIA GRAL PROVINCIA    |  1,317 |         14 |      1.1%  |      1,101 |     83.6%  |
+| POLICIA FEDERAL             |    270 |          6 |      2.2%  |        198 |     73.3%  |
+| GENDARMERIA NACIONAL        |    249 |          7 |      2.8%  |        179 |     71.9%  |
+| CONTADURIA GRAL EJERCITO    |    181 |         17 |      9.4%  |        134 |     74.0%  |
+| ARMADA                      |    177 |          4 |      2.3%  |        135 |     76.3%  |
+| PROVINCIA DE MENDOZA        |    252 |         24 |      9.5%  |        201 |     79.8%  |
++-----------------------------+--------+------------+------------+------------+------------+
+
+HALLAZGO CRITICO POR EMPLEADOR (ULTIMO REGISTRO):
+- ANSES: Calidad de IngresoNeto baja a 14% ceros (vs 6.7% en todos)
+- TESORERIA PCIA: 83.6% de IngresoConsiderado en cero - INUTILIZABLE
+- FUERZAS ARMADAS/SEGURIDAD: 72-80% de IngresoConsiderado en cero
+- La calidad EMPEORA en todos los empleadores al usar ultimo registro
+
+================================================================================
+                    4. COMPARATIVA ENTRE AMBOS ANALISIS
+================================================================================
+
+                       4.1 COMPARATIVA GENERAL
+                       -----------------------
+
++-----------------------------+-------------+-------------+-----------+
+| Metrica                     |   TODOS     |   ULTIMO    | Variacion |
++-----------------------------+-------------+-------------+-----------+
+| Total registros             |    154,253  |     57,318  |   -62.8%  |
++-----------------------------+-------------+-------------+-----------+
+| IngresoNeto en cero         |      5.32%  |     11.14%  |  +5.82 pp |
+| IngresoNeto en blanco       |      0.15%  |      0.11%  |  -0.04 pp |
+| IngresoNeto con valor       |     94.54%  |     88.75%  |  -5.79 pp |
++-----------------------------+-------------+-------------+-----------+
+| IngresoConsiderado en cero  |     25.49%  |     42.80%  | +17.31 pp |
+| IngresoConsiderado en blanco|      0.15%  |      0.11%  |  -0.04 pp |
+| IngresoConsiderado con valor|     74.36%  |     57.09%  | -17.27 pp |
++-----------------------------+-------------+-------------+-----------+
+
+                4.2 COMPARATIVA POR EMPLEADOR
+                -----------------------------
+
+% DE CEROS EN INGRESO CONSIDERADO:
+
++-----------------------------+------------+------------+-----------+
+| Empleador                   |   TODOS    |   ULTIMO   | Variacion |
++-----------------------------+------------+------------+-----------+
+| ANSES                       |     17.7%  |     35.6%  | +17.9 pp  |
+| SIN EMPLEADOR DEFINIDO      |     39.0%  |     59.2%  | +20.2 pp  |
+| TESORERIA GRAL PROVINCIA    |     82.7%  |     83.6%  |  +0.9 pp  |
+| POLICIA FEDERAL             |     63.4%  |     73.3%  |  +9.9 pp  |
+| GENDARMERIA NACIONAL        |     57.5%  |     71.9%  | +14.4 pp  |
+| CONTADURIA GRAL EJERCITO    |     60.8%  |     74.0%  | +13.2 pp  |
+| ARMADA                      |     66.7%  |     76.3%  |  +9.6 pp  |
+| PROVINCIA DE MENDOZA        |     68.2%  |     79.8%  | +11.6 pp  |
++-----------------------------+------------+------------+-----------+
+
+INTERPRETACION:
+El porcentaje de valores en cero AUMENTA significativamente al quedarse
+con el ultimo registro por persona en TODOS los empleadores.
+
+Posibles causas:
+- Proceso de carga incompleto en operaciones recientes
+- Cambio en el sistema de captura de datos
+- Falta de validacion en el ingreso de datos nuevos
+
+================================================================================
+                  5. DETECCION DE OUTLIERS Y ERRORES
+================================================================================
+
+                    5.1 VALORES ABSURDOS EN INGRESO NETO
+                    ------------------------------------
+
+Los siguientes valores son claramente errores de carga:
+
++------------------+-------------------------------------+
+| Valor            | Observacion                         |
++------------------+-------------------------------------+
+| 27,330,930,778   | Error de carga evidente             |
+|  1,111,111,111   | Patron repetitivo (placeholder)     |
+|    736,386,484   | Valor fuera de rango                |
+|    252,522,222   | Patron repetitivo                   |
+|    222,222,222   | Patron repetitivo                   |
+|    111,111,111   | Patron repetitivo                   |
+|     88,888,888   | Patron repetitivo (x3 registros)    |
+|     87,654,321   | Patron secuencial                   |
++------------------+-------------------------------------+
+
+                 5.2 VALORES ALTOS EN INGRESO CONSIDERADO
+                 ----------------------------------------
+
+Valores mas altos (algunos podrian ser reales para altos cargos):
+
++------------------+-------------------------------------+
+| Valor            | Observacion                         |
++------------------+-------------------------------------+
+|     24,623,809   | Posible error                       |
+|     22,439,573   | Posible error                       |
+|     10,091,056   | Requiere verificacion               |
+|      8,961,637   | Requiere verificacion               |
+|      < 8,000,000 | Mas plausibles                      |
++------------------+-------------------------------------+
+
+                   5.3 VALORES FRECUENTES SOSPECHOSOS
+                   -----------------------------------
+
+INGRESO NETO - Posibles valores default o redondeos:
++--------------+----------+-------------------------------+
+| Valor        | Cantidad | Observacion                   |
++--------------+----------+-------------------------------+
+|           0  |    6,385 | Sin dato                      |
+|      50,000  |    1,604 | Posible default               |
+|     300,000  |      966 | Valor redondo                 |
+|     350,000  |      884 | Valor redondo                 |
+|      45,000  |      674 | Posible default               |
+|     450,000  |      540 | Valor redondo                 |
+|      78,000  |      314 | Jubilacion minima historica?  |
++--------------+----------+-------------------------------+
+
+INGRESO CONSIDERADO - Valores calculados por sistema:
++--------------+----------+-------------------------------+
+| Valor        | Cantidad | Observacion                   |
++--------------+----------+-------------------------------+
+|           0  |   24,531 | SIN DATO (42.8%)              |
+|     130,263  |      982 | Valor calculado/sistema       |
+|     186,091  |      444 | Valor calculado/sistema       |
+|     184,420  |      213 | Valor calculado/sistema       |
+|     248,313  |      122 | Valor calculado/sistema       |
+|     118,407  |      115 | Valor calculado/sistema       |
++--------------+----------+-------------------------------+
+
+================================================================================
+                    6. CONCLUSIONES
+================================================================================
+
+                        6.1 ESTADO DE LOS DATOS
+                        -----------------------
+
+                    Todos los registros    Ultimo registro
+                    ------------------    ----------------
+IngresoNeto:             4/5 estrellas       3/5 estrellas
+IngresoConsiderado:      2/5 estrellas       1/5 estrellas
+
+
+                        6.2 HALLAZGOS POR EMPLEADOR
+                        ---------------------------
+
+    +================================================================+
+    | ANSES (76% de la cartera):                                     |
+    |   - IngresoNeto: Aceptable (6-14% ceros segun criterio)        |
+    |   - IngresoConsiderado: Deficiente (18-36% ceros)              |
+    +================================================================+
+    | FUERZAS ARMADAS/SEGURIDAD:                                     |
+    |   - IngresoNeto: Bueno (<10% ceros)                            |
+    |   - IngresoConsiderado: INUTILIZABLE (57-80% ceros)            |
+    +================================================================+
+    | TESORERIA PROVINCIAL:                                          |
+    |   - IngresoNeto: Muy bueno (<2% ceros)                         |
+    |   - IngresoConsiderado: INUTILIZABLE (83% ceros)               |
+    +================================================================+
+    | SIN EMPLEADOR DEFINIDO:                                        |
+    |   - IngresoNeto: Excelente (<1% ceros)                         |
+    |   - IngresoConsiderado: Muy deficiente (39-59% ceros)          |
+    +================================================================+
+
+
+================================================================================
+================================================================================
+         7. APERTURA POR ORIGEN OPERACION (NUEVO - v2)
+================================================================================
+================================================================================
+
+                    7.1 TODOS LOS REGISTROS
+                    -----------------------
+
++------------------+----------+---------+-----------+---------+-----------+---------+
+| Origen Operacion |  Total   |    %    | Neto en 0 | % Neto  | Cons en 0 | % Cons  |
++------------------+----------+---------+-----------+---------+-----------+---------+
+| Comercializador  |   89,035 |  57.7%  |       270 |   0.3%  |    19,171 |  21.5%  |
+| Sucursal         |   36,972 |  24.0%  |       326 |   0.9%  |     8,916 |  24.1%  |
+| Comercio         |   22,488 |  14.6%  |     7,789 |  34.6%  |     9,673 |  43.0%  |
+| Online           |    5,758 |   3.7%  |        38 |   0.7%  |     1,784 |  31.0%  |
++------------------+----------+---------+-----------+---------+-----------+---------+
+
+HALLAZGOS POR ORIGEN OPERACION (TODOS):
+
+COMERCIALIZADOR (57.7% de la cartera):
+  - IngresoNeto: solo 0.3% en cero
+  - IngresoConsiderado: 21.5% en cero
+  - Es el canal con mejor calidad de datos
+
+SUCURSAL (24.0%):
+  - IngresoNeto: 0.9% en cero
+  - IngresoConsiderado: 24.1% en cero
+
+COMERCIO (14.6%):
+  - IngresoNeto: 34.6% en cero
+  - IngresoConsiderado: 43.0% en cero
+  - Canal con peor calidad de datos
+
+ONLINE (3.7%):
+  - IngresoNeto: 0.7% en cero
+  - IngresoConsiderado: 31.0% en cero
+
+
+                    7.2 ULTIMO REGISTRO POR PERSONA
+                    -------------------------------
+
++------------------+----------+---------+-----------+---------+-----------+---------+
+| Origen Operacion |  Total   |    %    | Neto en 0 | % Neto  | Cons en 0 | % Cons  |
++------------------+----------+---------+-----------+---------+-----------+---------+
+| Comercializador  |   34,051 |  59.4%  |        83 |   0.2%  |    12,580 |  36.9%  |
+| Comercio         |   13,939 |  24.3%  |     6,282 |  45.1%  |     7,892 |  56.6%  |
+| Sucursal         |    7,653 |  13.4%  |        74 |   1.0%  |     3,305 |  43.2%  |
+| Online           |    1,675 |   2.9%  |         9 |   0.5%  |       817 |  48.8%  |
++------------------+----------+---------+-----------+---------+-----------+---------+
+
+HALLAZGOS POR ORIGEN OPERACION (ULTIMO REGISTRO):
+
+COMERCIALIZADOR:
+  - IngresoNeto: 0.2% ceros
+  - IngresoConsiderado: 36.9% ceros
+
+COMERCIO:
+  - IngresoNeto: 45.1% en cero
+  - IngresoConsiderado: 56.6% en cero
+  - Requiere investigacion urgente del proceso de carga
+
+SUCURSAL:
+  - IngresoNeto: 1.0% ceros
+  - IngresoConsiderado: 43.2% ceros
+
+ONLINE:
+  - IngresoNeto: 0.5% ceros
+  - IngresoConsiderado: 48.8% ceros
+
+
+                    7.3 COMPARATIVA POR ORIGEN OPERACION
+                    ------------------------------------
+
+% DE CEROS - COMPARATIVA TODOS vs ULTIMO:
+
++------------------+------------+------------+-----------+------------+------------+-----------+
+|                  |        INGRESO NETO             |      INGRESO CONSIDERADO          |
+| Origen           |   TODOS    |   ULTIMO   |  Var pp   |   TODOS    |   ULTIMO   |  Var pp   |
++------------------+------------+------------+-----------+------------+------------+-----------+
+| Comercializador  |      0.3%  |      0.2%  |    -0.1   |     21.5%  |     36.9%  |   +15.4   |
+| Sucursal         |      0.9%  |      1.0%  |    +0.1   |     24.1%  |     43.2%  |   +19.1   |
+| Comercio         |     34.6%  |     45.1%  |   +10.5   |     43.0%  |     56.6%  |   +13.6   |
+| Online           |      0.7%  |      0.5%  |    -0.2   |     31.0%  |     48.8%  |   +17.8   |
++------------------+------------+------------+-----------+------------+------------+-----------+
+
+
+================================================================================
+================================================================================
+         8. APERTURA POR SUCURSAL (NUEVO - v2)
+================================================================================
+================================================================================
+
+                    8.1 TODOS LOS REGISTROS - TOP 20 SUCURSALES
+                    -------------------------------------------
+
++-------------------------------------+----------+-----------+---------+-----------+---------+
+| Sucursal                            |  Total   | Neto en 0 | % Neto  | Cons en 0 | % Cons  |
++-------------------------------------+----------+-----------+---------+-----------+---------+
+| CASA CENTRAL                        |  101,661 |     6,994 |   6.9%  |    24,072 |  23.7%  |
+| CASA CENTRAL - FINADI               |    5,801 |     1,043 |  18.0%  |     3,260 |  56.2%  |
+| ONLINE                              |    5,289 |        35 |   0.7%  |     1,583 |  29.9%  |
+| FLORENCIO VARELA - FINADI           |    3,296 |        34 |   1.0%  |       455 |  13.8%  |
+| FLORENCIO VARELA                    |    3,049 |       125 |   4.1%  |       673 |  22.1%  |
+| SAN MIGUEL 2 - FINADI               |    2,143 |        29 |   1.4%  |       271 |  12.6%  |
+| LOMAS - FINADI                      |    1,933 |         8 |   0.4%  |       340 |  17.6%  |
+| SAN MIGUEL 2                        |    1,881 |        14 |   0.7%  |       255 |  13.6%  |
+| MORENO - FINADI                     |    1,646 |        10 |   0.6%  |       745 |  45.3%  |
+| SAN FRANCISCO SOLANO - FINADI       |    1,630 |        13 |   0.8%  |       578 |  35.5%  |
+| BERAZATEGUI                         |    1,604 |        32 |   2.0%  |       554 |  34.5%  |
+| QUILMES - FINADI                    |    1,571 |         3 |   0.2%  |       242 |  15.4%  |
+| LANUS                               |    1,533 |        14 |   0.9%  |       323 |  21.1%  |
+| SAN FERNANDO - FINADI               |    1,500 |         2 |   0.1%  |       402 |  26.8%  |
+| LANUS - FINADI                      |    1,469 |         5 |   0.3%  |       300 |  20.4%  |
+| AVELLANEDA - FINADI                 |    1,459 |         0 |   0.0%  |       222 |  15.2%  |
+| BERAZATEGUI - FINADI                |    1,446 |        15 |   1.0%  |       401 |  27.7%  |
+| SAN FRANCISCO SOLANO                |    1,404 |         7 |   0.5%  |       645 |  45.9%  |
+| SAN JUSTO - FINADI                  |    1,396 |         1 |   0.1%  |       291 |  20.8%  |
+| LOMAS                               |    1,395 |        10 |   0.7%  |       275 |  19.7%  |
++-------------------------------------+----------+-----------+---------+-----------+---------+
+
+
+                    8.2 ULTIMO REGISTRO - TOP 20 SUCURSALES
+                    ---------------------------------------
+
++-------------------------------------+----------+-----------+---------+-----------+---------+
+| Sucursal                            |  Total   | Neto en 0 | % Neto  | Cons en 0 | % Cons  |
++-------------------------------------+----------+-----------+---------+-----------+---------+
+| CASA CENTRAL                        |   42,906 |     5,475 |  12.8%  |    16,849 |  39.3%  |
+| CASA CENTRAL - FINADI               |    3,472 |       882 |  25.4%  |     2,644 |  76.2%  |
+| ONLINE                              |    1,519 |         8 |   0.5%  |       705 |  46.4%  |
+| FLORENCIO VARELA - FINADI           |      579 |         5 |   0.9%  |       150 |  25.9%  |
+| MORENO - FINADI                     |      535 |         4 |   0.7%  |       331 |  61.9%  |
+| FLORENCIO VARELA                    |      521 |        32 |   6.1%  |       238 |  45.7%  |
+| SAN MIGUEL 2 - FINADI               |      462 |         3 |   0.6%  |       113 |  24.5%  |
+| SAN MIGUEL 2                        |      444 |         1 |   0.2%  |       150 |  33.8%  |
+| LANUS                               |      380 |         5 |   1.3%  |       166 |  43.7%  |
+| BERAZATEGUI                         |      354 |        10 |   2.8%  |       203 |  57.3%  |
+| LOMAS - FINADI                      |      340 |         1 |   0.3%  |       109 |  32.1%  |
+| SAN JUSTO - FINADI                  |      335 |         1 |   0.3%  |       122 |  36.4%  |
+| LAFERRERE - FINADI                  |      330 |         1 |   0.3%  |       129 |  39.1%  |
+| QUILMES - FINADI                    |      300 |         1 |   0.3%  |        95 |  31.7%  |
+| LANUS - FINADI                      |      291 |         0 |   0.0%  |       107 |  36.8%  |
+| AVELLANEDA - FINADI                 |      289 |         0 |   0.0%  |        92 |  31.8%  |
+| BERAZATEGUI - FINADI                |      276 |         3 |   1.1%  |       116 |  42.0%  |
+| SAN FRANCISCO SOLANO                |      276 |         3 |   1.1%  |       187 |  67.8%  |
+| SAN JUSTO                           |      259 |         0 |   0.0%  |       130 |  50.2%  |
+| SAN FERNANDO - FINADI               |      257 |         1 |   0.4%  |       122 |  47.5%  |
++-------------------------------------+----------+-----------+---------+-----------+---------+
+
+================================================================================
+                              FIN DEL INFORME v2
+================================================================================

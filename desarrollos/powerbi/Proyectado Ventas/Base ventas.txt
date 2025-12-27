@@ -1,0 +1,66 @@
+Base ventas
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT * FROM BaseTotal#(lf) WHERE [Fecha Liquidacion V.Consumo] >= '2024-10-01'"]),
+    #"Consultas combinadas" = Table.NestedJoin(Origen, {"Credito"}, Botones, {"credito"}, "Botones", JoinKind.LeftOuter),
+    #"Se expandió Botones" = Table.ExpandTableColumn(#"Consultas combinadas", "Botones", {"credito"}, {"Botones.credito"}),
+    #"Filas filtradas" = Table.SelectRows(#"Se expandió Botones", each ([Botones.credito] = null)),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL","SAN MIGUEL 2",Replacer.ReplaceValue,{"Canal Sin Finadi"}),
+    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta", "Canal Sin Finadi"})
+in
+    #"Valor reemplazado4"
+
+Objetivos
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBiArgencred/Documentos%20compartidos/Projects%202023/Finanzas/Proyectado/Datas%20sources/Objetivos.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Sucursal", type text}, {"Objetivo", Currency.Type}, {"Fecha", type date}}),
+    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Fecha"})
+in
+    #"Columnas quitadas"
+
+Venta Celulares
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/FinadiComprasArgenCompras-Auditoria/Documentos%20compartidos/General/VENTA%20CELULARES%20NOVIEMBRE%202%20.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"FECHA", type date}, {"ORIGEN", type text}, {"CANAL VENTA", type text}, {"PRODUCTO", type text}, {"IMEI", Int64.Type}, {"MONTO REAL", type number}, {"MEDIOS DE COBRO", type text}}),
+    #"Filtered Rows" = Table.SelectRows(#"Tipo cambiado", each ([FECHA] <> null)),
+    #"Removed Other Columns" = Table.SelectColumns(#"Filtered Rows",{"FECHA", "ORIGEN", "CANAL VENTA", "PRODUCTO", "IMEI", "MONTO REAL", "MEDIOS DE COBRO", "TipoProducto", "Vendedor"}),
+    #"Sorted Rows" = Table.Sort(#"Removed Other Columns",{{"FECHA", Order.Descending}})
+in
+    #"Sorted Rows"
+
+Objetivos Argencompras
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBiArgencred/Documentos%20compartidos/Projects%202023/Finanzas/Proyectado/Objetivos.xlsx"), null, true),
+    Hoja2_Sheet = Origen{[Item="Hoja2",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja2_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.Buffer(Table.TransformColumnTypes(#"Encabezados promovidos",{{"Sucursal", type text}, {"Objetivo", Int64.Type}})),
+    #"Índice agregado" = Table.AddIndexColumn(#"Tipo cambiado", "Índice", 0, 1, Int64.Type)
+in
+    #"Índice agregado"
+
+Dim Feriados
+let
+    Origen = Excel.Workbook(Web.Contents("https://argenpesos.sharepoint.com/sites/DataBI2/Documentos%20compartidos/General/FeriadosDim.xlsx"), null, true),
+    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"Fecha", type date}, {"motivo", type text}, {"tipo", type text}})
+in
+    #"Tipo cambiado"
+
+dim_canalventa_consumo_sucu
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select distinct CanalVenta#(lf)from SmarterFinancial.dbo.BaseCompletaDiaria bcd #(lf)where CanalVenta like '%ARGEN COMPRAS%' or CanalVenta like '%FINADI COMPRAS%'"]),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"CanalVenta", "Canal Venta Sucursal Consumo"}}),
+    #"Filas filtradas" = Table.SelectRows(#"Columnas con nombre cambiado", each ([Canal Venta Sucursal Consumo] <> " ONLINE - ARGEN COMPRAS " and [Canal Venta Sucursal Consumo] <> "COMER-JAVIER TEJERINA ARGEN COMPRAS" and [Canal Venta Sucursal Consumo] <> "COMER-MARIANA ROJAS QUIROZ ARGEN COMPRAS")),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta Sucursal Consumo"})
+in
+    #"Valor reemplazado"
+
+Botones
+let
+    Origen = Sql.Database("10.15.2.4", "BasesExternas", [Query="SELECT nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,isnull(nc.[EsBotonDeArrepentimiento], 0) as EsBotonDeArrepentimiento#(lf)#(tab)  ,c.Numero as credito#(lf)  FROM [SmarterFinancial].[dbo].[NotasCredito] nc#(lf)  INNER JOIN SmarterFinancial.dbo.NotasCreditoAplicacion NCA on nc.id = NCA.NotaCreditoId#(lf)  INNER JOIN SmarterFinancial.dbo.CreditosCuotas CCU on NCA.CuotaId = CCU.id #(lf)  INNER JOIN SmarterFinancial.dbo.Creditos C on CCU.CreditoId = C.Id#(lf)  where isnull(nc.[EsBotonDeArrepentimiento], 0) = 1#(lf)  group by#(lf)  nc.[Id]#(lf)      ,nc.[TransaccionId]#(lf)      ,nc.[Fecha]#(lf)      ,nc.[FechaAlta]#(lf)      ,nc.[Importe]#(lf)      ,nc.[PersonaId]#(lf)      ,nc.[EsFiscal]#(lf)      ,nc.[Letra]#(lf)      ,nc.[PuntoVenta]#(lf)      ,nc.[Numero]#(lf)      ,nc.[AfipCae]#(lf)      ,nc.[AfipCaeVencimiento]#(lf)      ,nc.[Comentarios]#(lf)      ,nc.[EsBotonDeArrepentimiento]#(lf)#(tab)  ,c.Numero"])
+in
+    Origen

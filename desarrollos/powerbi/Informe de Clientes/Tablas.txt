@@ -1,0 +1,72 @@
+Base completa
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="SELECT BC.*, TS.descripcion AS SexoDescripcion#(lf)FROM [SmarterFinancial].[dbo].[TiposSexo] AS TS#(lf)JOIN [SmarterFinancial].[dbo].[Personas] AS P ON TS.Id = P.SexoId#(lf)JOIN [BasesExternas].[dbo].[BaseTotal] AS BC ON P.Id = BC.PersonaId"])
+in
+    Origen
+
+Clientes
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select * from BasesExternas.DataBI.TablaClientes"]),
+    #"Consultas combinadas" = Table.NestedJoin(Origen, {"CUIL"}, VM_Canal, {"Cuil"}, "VM_Canal", JoinKind.LeftOuter),
+    #"Se expandió VM_Canal" = Table.ExpandTableColumn(#"Consultas combinadas", "VM_Canal", {"VectorMora", "VectorPago", "CanalVenta", "CategoriaPersona", "OrigenOperacion"}, {"VM_Canal.VectorMora", "VM_Canal.VectorPago", "VM_Canal.CanalVenta", "VM_Canal.CategoriaPersona", "VM_Canal.OrigenOperacion"}),
+    #"Personalizada agregada" = Table.AddColumn(#"Se expandió VM_Canal", "Orde Cat", each if [VM_Canal.CategoriaPersona] = "Nuevo" then 1  
+else if [VM_Canal.CategoriaPersona] = "Plata" then 2 else if [VM_Canal.CategoriaPersona] = "Oro" then 3 else if [VM_Canal.CategoriaPersona] = "Platino" then 4 else 5)
+in
+    #"Personalizada agregada"
+
+argen/finadi compras
+let
+    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("hZJBbgIxDEWvYs26bLiBO3hGHiU2dSYsGHH/azQFBLT8qLtI/zn+9ve2DeSW1IR2xDGL0ej5GFyGy8c2fErwmVeZq0K9vSV2C59UglZZJNS4y2UO5aaHL1zoq2r4GcBT8hAb1enEIYlh58STREhg34mtFqyoNa8dzTNjJf84cii1MVIWXFbYqNk0tgMuvgLBbdgyOhVvvvvg4gVPexVrWfulWecqifYQeOQ/tfAO+l8WgHq22GPguSQg/j4yALxm3en+smVAPOJDn99D7338nk6HvMcD/d+u8a90+QY=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Canal Venta Sucursal Consumo" = _t]),
+    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Canal Venta Sucursal Consumo", type text}})
+in
+    #"Tipo cambiado"
+
+VM_Canal
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="WITH MaxVectorMora AS (#(lf)    SELECT #(lf)        Cuil,#(lf)        MAX(VectorMora) AS MaxMora,#(lf)        MIN(VectorPago) AS MinPago#(lf)    FROM SmarterFinancial.dbo.BaseCompletaDiaria#(lf)    GROUP BY Cuil#(lf)),#(lf)MaxFechaLiquidacion AS (#(lf)    SELECT #(lf)        bcd.Cuil,#(lf)        bcd.CanalVenta,#(lf)        bcd.OrigenOperacion,#(lf)        bcd.FechaLiquidacion,#(lf)        bcd.CategoriaPersona,#(lf)        mvm.MaxMora AS VectorMora,#(lf)        mvm.MinPago AS VectorPago,#(lf)        ROW_NUMBER() OVER (PARTITION BY bcd.Cuil ORDER BY mvm.MaxMora DESC, bcd.FechaLiquidacion DESC) AS rn#(lf)    FROM #(lf)        SmarterFinancial.dbo.BaseCompletaDiaria bcd#(lf)    JOIN #(lf)        MaxVectorMora mvm#(lf)    ON #(lf)        bcd.Cuil = mvm.Cuil AND bcd.VectorMora = mvm.MaxMora#(lf))#(lf)SELECT #(lf)    Cuil,#(lf)    VectorMora,#(lf)    VectorPago,#(lf)    CanalVenta,#(lf)    CategoriaPersona,#(lf)    OrigenOperacion#(lf)FROM #(lf)    MaxFechaLiquidacion#(lf)WHERE #(lf)    rn = 1"])
+in
+    Origen
+
+Origenes
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select [Canal Venta], [Origen Credito]#(lf)from BasesExternas.dbo.BaseTotal"]),
+    #"Duplicados quitados" = Table.Distinct(Origen)
+in
+    #"Duplicados quitados"
+
+Refis
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select #(lf)bcd.Cuil#(lf), max(a.FechaAlta) MaxFechaAlta#(lf)from SmarterFinancial.dbo.Acuerdos a#(lf)inner join SmarterFinancial.dbo.BaseCompletaDiaria bcd#(lf)on a.PersonaId = bcd.PersonaId#(lf)inner join SmarterFinancial.dbo.TiposEstadoAcuerdo b #(lf)on a.EstadoId = b.Id #(lf)where b.Descripcion = 'Activo'#(lf)group by bcd.Cuil"])
+in
+    Origen
+
+CLIENTES PROX A CANCELAR
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select * from BasesExternas.DataBI.ClientesProxCancelar"]),
+    #"Consultas combinadas" = Table.NestedJoin(Origen, {"CUIL"}, #"VM_Canal (a cancelar)", {"Cuil"}, "VM_Canal (a cancelar)", JoinKind.LeftOuter),
+    #"Se expandió VM_Canal" = Table.ExpandTableColumn(#"Consultas combinadas", "VM_Canal (a cancelar)", {"VectorMora", "VectorPago", "CanalVenta", "CategoriaPersona", "CuotasImpagasADevengar", "OrigenOperacion"}, {"VM_Canal.VectorMora", "VM_Canal.VectorPago", "VM_Canal.CanalVenta", "VM_Canal.CategoriaPersona", "VM_Canal.CuotasImpagasADevengar", "VM_Canal.OrigenOperacion"}),
+    #"Personalizada agregada" = Table.AddColumn(#"Se expandió VM_Canal", "Orde Cat", each if [VM_Canal.CategoriaPersona] = "Nuevo" then 1  
+else if [VM_Canal.CategoriaPersona] = "Plata" then 2 else if [VM_Canal.CategoriaPersona] = "Oro" then 3 else if [VM_Canal.CategoriaPersona] = "Platino" then 4 else 5)
+in
+    #"Personalizada agregada"
+
+VM_Canal (a cancelar)
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="WITH MaxVectorMora AS (#(lf)    SELECT #(lf)        Cuil,#(lf)        MAX(VectorMora) AS MaxMora,#(lf)        MIN(VectorPago) AS MinPago,#(lf)        MAX(CuotasImpagasADevengar) as CuotasImpagasADevengar#(lf)    FROM SmarterFinancial.dbo.BaseCompletaDiaria#(lf)    GROUP BY Cuil#(lf)),#(lf)MaxFechaLiquidacion AS (#(lf)    SELECT #(lf)        bcd.Cuil,#(lf)        bcd.CanalVenta,#(lf)        bcd.OrigenOperacion,#(lf)        bcd.FechaLiquidacion,#(lf)        bcd.CategoriaPersona,#(lf)        mvm.MaxMora AS VectorMora,#(lf)        mvm.MinPago AS VectorPago,#(lf)        mvm.CuotasImpagasADevengar,#(lf)        ROW_NUMBER() OVER (PARTITION BY bcd.Cuil ORDER BY mvm.MaxMora DESC, bcd.FechaLiquidacion DESC) AS rn#(lf)    FROM #(lf)        SmarterFinancial.dbo.BaseCompletaDiaria bcd#(lf)    JOIN #(lf)        MaxVectorMora mvm#(lf)    ON #(lf)        bcd.Cuil = mvm.Cuil AND bcd.VectorMora = mvm.MaxMora#(lf)    WHERE bcd.EstadoDescripcion = 'Activa'#(lf)    and PersonaId not in (select distinct PersonaId from SmarterFinancial.dbo.BaseCompletaDiaria bcd where bcd.CuotasImpagasADevengar > 4)#(lf))#(lf)SELECT #(lf)    Cuil,#(lf)    VectorMora,#(lf)    VectorPago,#(lf)    CanalVenta,#(lf)    CategoriaPersona,CuotasImpagasADevengar,#(lf)    OrigenOperacion#(lf)FROM #(lf)    MaxFechaLiquidacion#(lf)WHERE #(lf)    rn = 1"])
+in
+    Origen
+
+ClientesCreditosProxCancelar
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select * from BasesExternas.databi.ClientesCreditosProxCancelar"])
+in
+    Origen
+
+dim_canalventa_consumo_sucu
+let
+    Origen = Sql.Database("10.15.2.4", "SmarterFinancial", [Query="select distinct CanalVenta#(lf)from SmarterFinancial.dbo.BaseCompletaDiaria bcd #(lf)where CanalVenta like '%ARGEN COMPRAS%' or CanalVenta like '%FINADI COMPRAS%'"]),
+    #"Columnas con nombre cambiado" = Table.RenameColumns(Origen,{{"CanalVenta", "Canal Venta Sucursal Consumo"}}),
+    #"Filas filtradas" = Table.SelectRows(#"Columnas con nombre cambiado", each ([Canal Venta Sucursal Consumo] <> " ONLINE - ARGEN COMPRAS " and [Canal Venta Sucursal Consumo] <> "COMER-JAVIER TEJERINA ARGEN COMPRAS" and [Canal Venta Sucursal Consumo] <> "COMER-MARIANA ROJAS QUIROZ ARGEN COMPRAS")),
+    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas","SAN MIGUEL2","SAN MIGUEL 2",Replacer.ReplaceText,{"Canal Venta Sucursal Consumo"})
+in
+    #"Valor reemplazado"
